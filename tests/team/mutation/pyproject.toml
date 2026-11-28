@@ -1,0 +1,15 @@
+[project]
+name = "cr-netbox-ops"
+version = "0.1.0"
+description = "Business-rule mutation operators for the NetBox SQE project (Cosmic Ray plugin)"
+dependencies = ["cosmic-ray"]
+
+[project.entry-points."cosmic_ray.operator_providers"]
+netbox_rules = "cr_netbox_ops.provider:Provider"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["cr_netbox_ops"]

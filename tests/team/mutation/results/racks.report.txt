@@ -1,0 +1,387 @@
+[job-id] de7f88ef6efd46f1bdd427971cca5eba
+dcim/models/racks.py core/ReplaceBinaryOperator_Add_Sub 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 62c12ecf34d145fc8f009f11ec102d87
+dcim/models/racks.py core/ReplaceBinaryOperator_Add_Sub 5
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 8b6514913d8e46a5836eea3a9e020f75
+dcim/models/racks.py core/ReplaceBinaryOperator_Add_Sub 6
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 0f9c74c8d13e459ca83b85cf1a5844c5
+dcim/models/racks.py core/ReplaceBinaryOperator_Add_Sub 7
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 68259ab48e3c42f280337106937e6fbe
+dcim/models/racks.py core/ReplaceBinaryOperator_Add_Sub 8
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] f22c9aa916e5438290bbb674a73592ff
+dcim/models/racks.py core/ReplaceBinaryOperator_Add_Sub 10
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] bde5ee9a62d94dfb81a9a789c954ec6d
+dcim/models/racks.py core/ReplaceBinaryOperator_Add_Sub 11
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] a8a818f0f5354407a4d76c1823f8a1d2
+dcim/models/racks.py core/ReplaceBinaryOperator_Add_Mul 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] c6a9eeaff1804a3f8015b6ce97f60c57
+dcim/models/racks.py core/ReplaceBinaryOperator_Add_Mul 5
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 32c1c4dc0aec4fd28660b75c4d2f436f
+dcim/models/racks.py core/ReplaceBinaryOperator_Add_Mul 6
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 59f7b0893cdc4218bc624f69ccb14a51
+dcim/models/racks.py core/ReplaceBinaryOperator_Add_Mul 7
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 8e65eb373d9b485ca708c6eb9cdd5750
+dcim/models/racks.py core/ReplaceBinaryOperator_Add_Mul 8
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 8282b7a2715040dd818f8f2e609aadc1
+dcim/models/racks.py core/ReplaceBinaryOperator_Add_Mul 10
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] a11c16b84cfe4275a0c800379588b53e
+dcim/models/racks.py core/ReplaceBinaryOperator_Add_Mul 11
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] d26528ec4a064fc0b8ea9fb90708e836
+dcim/models/racks.py core/ReplaceBinaryOperator_Sub_Add 2
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] bfdef6eb08ed412f830cddb099cdab65
+dcim/models/racks.py core/ReplaceBinaryOperator_Sub_Add 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] e894d8268c824246bfe7a39bce3effaa
+dcim/models/racks.py core/ReplaceBinaryOperator_Sub_Add 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 4a1ae3a2666f445f91b7f0fa2eb32603
+dcim/models/racks.py core/ReplaceBinaryOperator_Sub_Mul 2
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 155e6f7a26514491b50a79d31c78b5f7
+dcim/models/racks.py core/ReplaceBinaryOperator_Sub_Mul 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 290e2db81c2140d292d9e5abc976f8c0
+dcim/models/racks.py core/ReplaceBinaryOperator_Sub_Mul 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 228476dca38f40fa8585e93c52e90662
+dcim/models/racks.py core/ReplaceComparisonOperator_Eq_NotEq 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] ba5eee3fe2bf4dd99d3934efef54c8f6
+dcim/models/racks.py core/ReplaceComparisonOperator_Eq_Lt 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] ec41af5db41f488799f22e4dc22c2a5e
+dcim/models/racks.py core/ReplaceComparisonOperator_Eq_LtE 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] c68e986fe8d348db8d5fc072bfea6b3d
+dcim/models/racks.py core/ReplaceComparisonOperator_Eq_Gt 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] a4b549ed30ae49a9a06926b1a311cd57
+dcim/models/racks.py core/ReplaceComparisonOperator_Eq_GtE 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 13c36df3756d493d962160cdcc1e70fb
+dcim/models/racks.py core/ReplaceComparisonOperator_Eq_Is 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 2b9e1718b2de488aa79251380b90d6e1
+dcim/models/racks.py core/ReplaceComparisonOperator_Eq_IsNot 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 45a37904692f43e1a5a6f9411b9c113e
+dcim/models/racks.py core/ReplaceComparisonOperator_NotEq_Eq 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 6c5e574abfa14630a24b5c0d0a28b60f
+dcim/models/racks.py core/ReplaceComparisonOperator_NotEq_Eq 1
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 45fc7cd148e442b2955ad9f5a00ec7e2
+dcim/models/racks.py core/ReplaceComparisonOperator_NotEq_Lt 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] eed6649d863a465bbddf392bd7c07348
+dcim/models/racks.py core/ReplaceComparisonOperator_NotEq_Lt 1
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 192ed37cfcf6496db35157f362dd2cdb
+dcim/models/racks.py core/ReplaceComparisonOperator_NotEq_LtE 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] b0eeb1f3603145988f300a77cc62b88d
+dcim/models/racks.py core/ReplaceComparisonOperator_NotEq_LtE 1
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] dd6883d26fba4371bd8fc867a72847ea
+dcim/models/racks.py core/ReplaceComparisonOperator_NotEq_Gt 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+[job-id] 435b1fa0496947649426a2ede494ebe8
+dcim/models/racks.py core/ReplaceComparisonOperator_NotEq_Gt 1
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] bf7ae1532f9a476384333133284cc3f0
+dcim/models/racks.py core/ReplaceComparisonOperator_NotEq_GtE 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 71eb3acb6fe94b6f8de8194b3bfdfb75
+dcim/models/racks.py core/ReplaceComparisonOperator_NotEq_GtE 1
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] d67eb621b06542279dbfa8fbb286fbb7
+dcim/models/racks.py core/ReplaceComparisonOperator_NotEq_Is 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] d2fd48e109c548dea3884ed690b495a8
+dcim/models/racks.py core/ReplaceComparisonOperator_NotEq_Is 1
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 91ddd5f68aca4d2ab6451c5ce15f9e67
+dcim/models/racks.py core/ReplaceComparisonOperator_NotEq_IsNot 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+[job-id] 2a1ea52fc6ad47b581bfde280a0f0272
+dcim/models/racks.py core/ReplaceComparisonOperator_NotEq_IsNot 1
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+[job-id] 2eb02bd6ffc145be8390cb55292ecc1b
+dcim/models/racks.py core/ReplaceComparisonOperator_Lt_Eq 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 44a0e8a203884ff9af3879c1b01e992a
+dcim/models/racks.py core/ReplaceComparisonOperator_Lt_NotEq 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] ccfe301f7d4748a2982b641b36822b19
+dcim/models/racks.py core/ReplaceComparisonOperator_Lt_LtE 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] befe3ceef4f34b468b5a5004bbadd103
+dcim/models/racks.py core/ReplaceComparisonOperator_Lt_Gt 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 4c71c884ea304816bafe87717a5ef0a9
+dcim/models/racks.py core/ReplaceComparisonOperator_Lt_GtE 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 087914576dd348038b1efca606bcf846
+dcim/models/racks.py core/ReplaceComparisonOperator_Lt_Is 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] f74b5147bad24f269fbfba87d1c3186e
+dcim/models/racks.py core/ReplaceComparisonOperator_Lt_IsNot 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 60671b24d9dd4251a29090c1301204b4
+dcim/models/racks.py core/ReplaceComparisonOperator_Gt_Eq 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 3ff12fcbf4234af6a7c66314d159b8c1
+dcim/models/racks.py core/ReplaceComparisonOperator_Gt_NotEq 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] a0b09c5dea6b46fe9aa4983021c6f946
+dcim/models/racks.py core/ReplaceComparisonOperator_Gt_Lt 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 12bd212d147b477398cdce9db9634ea3
+dcim/models/racks.py core/ReplaceComparisonOperator_Gt_LtE 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 6bfe1e288e5b483bb6864704af20aa63
+dcim/models/racks.py core/ReplaceComparisonOperator_Gt_GtE 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 90b3bd5a47844a01b1a06f4402cd1294
+dcim/models/racks.py core/ReplaceComparisonOperator_Gt_Is 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 3b8e156f575e40fa96c74a28d48b14dd
+dcim/models/racks.py core/ReplaceComparisonOperator_Gt_IsNot 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] e4f0e311ddbb4fe58ad208f90557f5d2
+dcim/models/racks.py core/ReplaceComparisonOperator_Is_IsNot 2
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] dba09fa3bc5e4dbbb4ac5db2a1df63c9
+dcim/models/racks.py core/ReplaceComparisonOperator_IsNot_Is 1
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 3da163319b604c218fd8788ea2d5d675
+dcim/models/racks.py core/ReplaceUnaryOperator_Delete_Not 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 10cfb5f84ab04c9e87f99fa97aa6989c
+dcim/models/racks.py core/ReplaceUnaryOperator_Delete_Not 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 1a78f663db96472fb65215ab8933b14d
+dcim/models/racks.py core/ReplaceUnaryOperator_Delete_Not 5
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 929ca7aad96444d8ba760b519cb90ce6
+dcim/models/racks.py core/AddNot 6
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 4074f1518aca4c0699c1a294e24d8275
+dcim/models/racks.py core/AddNot 7
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] ccefaddc2869444f9ad35e4caaa2dda4
+dcim/models/racks.py core/AddNot 8
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 89407d7338df4a688688963017073d8a
+dcim/models/racks.py core/AddNot 9
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] f7dcf2eee76f46868b4442dfc719f654
+dcim/models/racks.py core/AddNot 10
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] c2fa8f07e07d4feba823fe5a85330238
+dcim/models/racks.py core/AddNot 11
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 147aed12b29a4ed58a3c2d1c3f25b2f0
+dcim/models/racks.py core/AddNot 12
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] edc75a8e3f294a57a8e0dfd6f91dbbdd
+dcim/models/racks.py core/AddNot 13
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 9b869f3b526f4b2581fd9fe47bc7eb49
+dcim/models/racks.py core/AddNot 14
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] fc5ac78ddf454d8f8762b1ce38efb163
+dcim/models/racks.py core/AddNot 15
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 1c52c79c26eb47d8831f5c15879492ce
+dcim/models/racks.py core/AddNot 16
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] ae08d04dfad6400d843185ff07fe6396
+dcim/models/racks.py core/AddNot 17
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 35868a70c7ea43908d3ddb4841e8a2b2
+dcim/models/racks.py core/AddNot 18
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 2ed07ba6f0b54210b04b85fb438fe32a
+dcim/models/racks.py core/AddNot 19
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 53b571cf61c84d5a928dfe81bb24fd32
+dcim/models/racks.py core/AddNot 23
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] dbeb917ae82844348be71be18e0f378b
+dcim/models/racks.py core/AddNot 30
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 9df5ede09129428eb221fa7afcff5f06
+dcim/models/racks.py core/AddNot 31
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] b2edd4a1c5be4680a1f0e4b782ffe185
+dcim/models/racks.py core/AddNot 32
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] a4f66648b3554b9c90c66eedb44bb6c3
+dcim/models/racks.py core/AddNot 33
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 630bdcdb67eb4d29a1ec7231fede24bb
+dcim/models/racks.py core/ReplaceTrueWithFalse 40
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 9adb270c73d6428d983defdf4d0e65be
+dcim/models/racks.py core/ReplaceTrueWithFalse 46
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] dfa73ded50cc48128ac5c1f7b533b157
+dcim/models/racks.py core/ReplaceFalseWithTrue 2
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 06eabf7ce1fe409a924a044cf4e978fc
+dcim/models/racks.py core/ReplaceAndWithOr 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] c7521fdc063243f8a4bcdf27aebb687d
+dcim/models/racks.py core/ReplaceAndWithOr 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] ce672dd9f9e545c7a61e609adb7a42cb
+dcim/models/racks.py core/ReplaceAndWithOr 5
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 2a32ee0bf6034fe1a730d21fab1dd291
+dcim/models/racks.py core/ReplaceAndWithOr 6
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 1210ff955e1c4505a158b86ed9e74767
+dcim/models/racks.py core/ReplaceOrWithAnd 2
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 325ae749025c4fc0832d18e867667249
+dcim/models/racks.py core/ReplaceOrWithAnd 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 278af65f8d4047df91aab3aef3692683
+dcim/models/racks.py core/NumberReplacer 46
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] e07cfd7051ef4d20ba5e69fca1f05eef
+dcim/models/racks.py core/NumberReplacer 47
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 94946f64a22241c3b503040652636443
+dcim/models/racks.py core/NumberReplacer 48
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] d2647cdf57a74725a00a18a622df156e
+dcim/models/racks.py core/NumberReplacer 49
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 7ac297fc013c42d58d39321b9a31a960
+dcim/models/racks.py core/NumberReplacer 50
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 25b8a666c7c342b1a85e43dd17493f29
+dcim/models/racks.py core/NumberReplacer 51
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 297d295cf22f4f1f99e0b4687019fa92
+dcim/models/racks.py core/NumberReplacer 52
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] f4dc2b4b0ea440cbad44a0fdd8d59a01
+dcim/models/racks.py core/NumberReplacer 53
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] ee8fbbf87b6b4a0da4bed05375b1f15d
+dcim/models/racks.py core/NumberReplacer 54
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 2243f054e4f94b50ba6d9fed153bd0d8
+dcim/models/racks.py core/NumberReplacer 55
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] ae2e540cd0b14e8dae03ad262e227158
+dcim/models/racks.py core/NumberReplacer 56
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] c3462d64dd4a434286d8656cc7fe5d23
+dcim/models/racks.py core/NumberReplacer 57
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 6cd7b15664bd4d1996c4512ef02958fc
+dcim/models/racks.py core/NumberReplacer 68
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] cb69aee66669409db49632f999277ede
+dcim/models/racks.py core/NumberReplacer 69
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+[job-id] 5a4bb03b358445aeb8d8f75050e0c0d3
+dcim/models/racks.py core/NumberReplacer 70
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+[job-id] 5438276fd6e648acbc8cf645927ff777
+dcim/models/racks.py core/NumberReplacer 71
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+[job-id] 47d0fad1b2544ad28d09b672b039d86a
+dcim/models/racks.py core/NumberReplacer 72
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] a0cecb346deb4ef1b09de4eaf925b82d
+dcim/models/racks.py core/NumberReplacer 73
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 13a3dc7b087f4b12b0a79c3565c359d4
+dcim/models/racks.py core/NumberReplacer 74
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 76f9f168d90a42a7a66e927e4b800f6b
+dcim/models/racks.py core/NumberReplacer 75
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 7cc8663899064c82a286e38c3e1d3678
+dcim/models/racks.py core/ZeroIterationForLoop 5
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] d2102ce9babd427ca39422399577705a
+dcim/models/racks.py core/ZeroIterationForLoop 6
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 3850a5e34e2440fa8256941868559105
+dcim/models/racks.py core/ZeroIterationForLoop 7
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 5f694cb1cb194361a52a0b31a68278ad
+dcim/models/racks.py netbox_rules/HalfUnitGranularity 8
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 59ee25d3c38147a8acd725f3351dc4d0
+dcim/models/racks.py netbox_rules/HalfUnitGranularity 9
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] f8981757e5ba4c4096dbe35fc0f31b25
+dcim/models/racks.py netbox_rules/HalfUnitGranularity 10
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 82a1d86eb9744a69a9618c41d0959c17
+dcim/models/racks.py netbox_rules/HalfUnitGranularity 11
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 04b21734e0064822948e147d7594c19b
+dcim/models/racks.py netbox_rules/HalfUnitGranularity 12
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 36c2463b26e64d54b8a818d795d8589e
+dcim/models/racks.py netbox_rules/HalfUnitGranularity 13
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 8632bb8018474f049e85be42bd6a23cd
+dcim/models/racks.py netbox_rules/HalfUnitGranularity 14
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 41f64d8f7f7143d382aaf7ffe6dc821d
+dcim/models/racks.py netbox_rules/HalfUnitGranularity 15
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] d9b96708209b426b9633dff0346334c6
+dcim/models/racks.py netbox_rules/HalfUnitGranularity 18
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 64ab3c0ff8b844e3953d2ca6da254ceb
+dcim/models/racks.py netbox_rules/HalfUnitGranularity 19
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+[job-id] cf433523b434446e82a6ae126e06bd5a
+dcim/models/racks.py netbox_rules/HalfUnitGranularity 20
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] ba73e6dfe2ac485f832225a49355bebd
+dcim/models/racks.py netbox_rules/HalfUnitGranularity 21
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] eb9722b69b2c4762aa589d8afe36f3b1
+dcim/models/racks.py netbox_rules/DropBlockingCondition 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 5b1bc53d2ccc42aba8a8e61fb1b9103e
+dcim/models/racks.py netbox_rules/DropBlockingCondition 1
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 415845f42fae48f7b600296725be5e91
+dcim/models/racks.py netbox_rules/DropBlockingCondition 2
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 8f9b6fc90bc44a96a22d5132ae8a6e80
+dcim/models/racks.py netbox_rules/RuleBoundaryShift 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] cc5931d4c1e24b4bbbff5ec1632453da
+dcim/models/racks.py netbox_rules/RuleBoundaryShift 1
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+total jobs: 128
+complete: 128 (100.00%)
+surviving mutants: 7 (5.47%)

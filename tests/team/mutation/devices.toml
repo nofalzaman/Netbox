@@ -1,0 +1,7 @@
+[cosmic-ray]
+module-path = "dcim/models/devices.py"
+timeout = 180.0
+excluded-modules = []
+test-command = "python manage.py test ../tests/team/unit --keepdb --noinput --failfast"
+[cosmic-ray.distributor]
+name = "local"

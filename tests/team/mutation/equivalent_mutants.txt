@@ -1,0 +1,5 @@
+# Documented equivalent mutants (excluded from the gate). Format: session:row:col:operator   # reason
+racks:470:38:core/ReplaceComparisonOperator_NotEq_IsNot   # dead code: earlier check at line 431 always raises first
+racks:598:81:netbox_rules/HalfUnitGranularity   # extra 0.25 steps only hit the caught ValueError (units list holds 0.5 multiples)
+devices:875:61:core/NumberReplacer   # x % -0.5 is zero exactly when x % 0.5 is zero
+devices:886:59:core/ReplaceComparisonOperator_Eq_LtE   # u_height is PositiveSmallInteger so <= 0 equals == 0

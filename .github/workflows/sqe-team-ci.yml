@@ -1,0 +1,90 @@
+name: SQE team quality gate
+on:
+  pull_request:
+    branches: [sqe-team-baseline, main]
+permissions:
+  contents: read
+env:
+  MIN_MUTATION_SCORE: "95"
+  DJANGO_SETTINGS_MODULE: netbox.settings
+jobs:
+  quality-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:16
+        env: {POSTGRES_USER: netbox, POSTGRES_PASSWORD: netbox_pw, POSTGRES_DB: netbox}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U netbox" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y libpq-dev
+          pip install -r requirements.txt -r tests/team/ci/requirements-test.txt
+          pip install -e tests/team/mutation
+          bash tests/team/ci/make_config.sh
+      - name: Migrate and seed
+        working-directory: netbox
+        run: |
+          python manage.py migrate --no-input
+          python manage.py shell -c "exec(open('../tests/team/scripts/seed.py').read(), {})"
+      - name: Generated test data matches the spec
+        run: |
+          python tests/team/generator/gen.py --spec tests/team/api/openapi.yaml --out tests/team/generated
+          git diff --exit-code tests/team/generated
+      - name: Start NetBox
+        working-directory: netbox
+        run: |
+          nohup python manage.py runserver 127.0.0.1:8000 --noreload > /tmp/netbox.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8000/login/ >/dev/null && exit 0; sleep 2; done
+          cat /tmp/netbox.log; exit 1
+      - name: API and integration tests
+        working-directory: tests/team
+        run: python -m pytest -q
+      - name: Whitebox unit tests with coverage
+        working-directory: netbox
+        run: |
+          coverage run --branch --source=dcim manage.py test ../tests/team/unit --noinput
+          coverage xml -o ../coverage.xml
+          coverage json -q -o ../coverage.json
+      - name: Coverage gate (business-rule module)
+        run: python tests/team/ci/check_coverage_gate.py coverage.json
+      - name: Mutation testing
+        run: tests/team/scripts/run_mutation.sh
+      - name: Mutation gate
+        run: python tests/team/ci/check_mutation_gate.py tests/team/mutation/results
+      - name: SonarQube scan
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+        with:
+          args: -Dproject.settings=tests/team/static/sonar-project.properties
+      - name: SonarQube quality gate
+        uses: SonarSource/sonarqube-quality-gate-action@v1
+        timeout-minutes: 5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: sqe-reports, path: "coverage.xml\ntests/team/mutation/results\n"}
+  deploy:            # deployment is blocked unless every quality-gate step passed
+    needs: quality-gate
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package deployable test bundle
+        run: tar czf sqe-bundle.tgz tests/team
+      - uses: actions/upload-artifact@v4
+        with: {name: sqe-bundle, path: sqe-bundle.tgz}

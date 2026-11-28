@@ -1,0 +1,186 @@
+[job-id] 9fe2ebe144f04e03b6f65ffbbad72028
+dcim/models/devices.py core/ReplaceComparisonOperator_Eq_NotEq 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 39474e7f47f24b5bbe9ace3442b6f46f
+dcim/models/devices.py core/ReplaceComparisonOperator_Eq_Lt 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] a6e679f8181b4541880352516f304dfd
+dcim/models/devices.py core/ReplaceComparisonOperator_Eq_LtE 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+[job-id] 74040959540a4cca8c83b0c96df32f38
+dcim/models/devices.py core/ReplaceComparisonOperator_Eq_Gt 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 81a6b473056d46afb792d09b8318439e
+dcim/models/devices.py core/ReplaceComparisonOperator_Eq_GtE 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 79b67ecfa90d4b11b720348421b01838
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_Eq 2
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 0feda000de8f4ff89b8752c36f611b50
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_Eq 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 5525c26ab6f3446e86e9041fec603277
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_Eq 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 4476d83755b24baeb484fe141243921b
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_Lt 2
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 3278ada2d7d14c01bd05b2ec216eab91
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_Lt 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 2b9906dd3cc04538b0e4685ae281c9d6
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_Lt 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 06ec2b864f0c4401b6b72ed8aa3a899d
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_LtE 2
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 4c30d0444b104723bc201e641bd04597
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_LtE 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 21f77a6721f74d88afeb1f450cfcaa91
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_LtE 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 5d043d6ce36e4ae3812ddce409370e4a
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_Gt 2
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] bcf416ab994f4762af499d7a71b7c20e
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_Gt 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 28ec70dd45fc44f99b9c7730b5b1545e
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_Gt 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] d2e09f4ba0dd4f2aa4a5cd9c2aca0adb
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_GtE 2
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] a910abf299204609bfffa0f47448ea45
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_GtE 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 39ffa943cb314b5e9380f7c09d60dafa
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_GtE 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] e1c43a5dcca14c8d9ef5eea5fedba011
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_Is 2
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 53d23d62a1c44f51b68ce6c57ccf45ea
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_Is 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 86501900b34d448daa2ea902dbc041be
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_Is 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 740e28dca51d4f1c9755a82a98fae7d4
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_IsNot 2
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+[job-id] c7bfb573cb83485cacade1bd7dab101a
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_IsNot 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+[job-id] f72082fad73a46d3bc010a1a2e100a33
+dcim/models/devices.py core/ReplaceComparisonOperator_NotEq_IsNot 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+[job-id] 9d28773f169b46dfad2ed312fbf339a0
+dcim/models/devices.py core/ReplaceComparisonOperator_Is_IsNot 1
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 95f004c958e94b5982d914cf10c074ee
+dcim/models/devices.py core/ReplaceUnaryOperator_Delete_Not 2
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 54ba4307b7c64aa19783e60d8398716c
+dcim/models/devices.py core/ReplaceUnaryOperator_Delete_Not 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] bcb8698e4e8f4c34ace57557275c65b5
+dcim/models/devices.py core/AddNot 30
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] d9e57c0065274a65bd4b2685c4523746
+dcim/models/devices.py core/AddNot 31
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 1ba4aeb496674bc2a33efc0a971fa316
+dcim/models/devices.py core/AddNot 32
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 45a1758939844955b9b2d58528f54c6f
+dcim/models/devices.py core/AddNot 33
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 571b0e7746ea43819fbb1b95c9494503
+dcim/models/devices.py core/AddNot 34
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] d6ec61e0af184393a3c80f7fe557044a
+dcim/models/devices.py core/AddNot 35
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] bd89687ff6564736ad13870c13a6a259
+dcim/models/devices.py core/AddNot 36
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] f9c57b3e676f4d3d9b85ed9c9b033094
+dcim/models/devices.py core/AddNot 37
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 4e9fffea4d69464a90b6cc486e6f7e72
+dcim/models/devices.py core/AddNot 38
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 797098f7ea0643e09fc262fdd319cf3a
+dcim/models/devices.py core/AddNot 39
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 1a685b49aadc4e02bce33ea5248355be
+dcim/models/devices.py core/AddNot 40
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] d6f39524f1d34f3e97c3205b56c74325
+dcim/models/devices.py core/AddNot 41
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 1af94e60434c44ebacf05801905f7ad4
+dcim/models/devices.py core/AddNot 42
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] dfc6de963e514ba48e28e74fedafe02a
+dcim/models/devices.py core/AddNot 43
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 4546dc4dce0442ccb48b09f8d8623daf
+dcim/models/devices.py core/AddNot 44
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 3b8ea9b6e0aa46b6a9591a8fce3d5243
+dcim/models/devices.py core/AddNot 45
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 8eb36c50fd4544e594e16a7d56a4ee24
+dcim/models/devices.py core/ReplaceAndWithOr 11
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] b3ec043eddb140748096c181bc324550
+dcim/models/devices.py core/ReplaceAndWithOr 12
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] ed0879988b1f49e291b0d31e7cd298bb
+dcim/models/devices.py core/ReplaceAndWithOr 13
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] a2e25020d26148be99a4c97c0213163c
+dcim/models/devices.py core/ReplaceAndWithOr 14
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] f4acf9c394324602b8a3b1ed711484bb
+dcim/models/devices.py core/ReplaceAndWithOr 15
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] b10bff03ec8542b0b32e580edafab4f8
+dcim/models/devices.py core/ReplaceAndWithOr 16
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 1595c0882e5943abb878696b7cf910dc
+dcim/models/devices.py core/ReplaceAndWithOr 17
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] fead6bf0d44245c99a971f4c17cde74e
+dcim/models/devices.py core/ReplaceAndWithOr 18
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 8e2fa4702ee942d0a61227e8bb04d515
+dcim/models/devices.py core/ReplaceAndWithOr 19
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 911c7f1800cc40609f5e66ab71adca76
+dcim/models/devices.py core/ReplaceAndWithOr 20
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 1de276d40dc24a9a8493fcf8b09a2f91
+dcim/models/devices.py core/NumberReplacer 56
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 29b61df66b4b46408ccc18cf478c3ec7
+dcim/models/devices.py core/NumberReplacer 57
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+[job-id] 92bab8b090ae4b4dab7104dbcbcc00e2
+dcim/models/devices.py core/NumberReplacer 58
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] c5db7c2e49c9410da331a51bc51d466f
+dcim/models/devices.py core/NumberReplacer 59
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 68dd3d05172e4c8483d76687c88bbc7a
+dcim/models/devices.py netbox_rules/HalfUnitGranularity 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] dbab68d1360b4d6bbace4c11f63fe525
+dcim/models/devices.py netbox_rules/HalfUnitGranularity 5
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+total jobs: 61
+complete: 61 (100.00%)
+surviving mutants: 6 (9.84%)
