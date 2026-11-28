@@ -1,0 +1,95 @@
+openapi: 3.0.3
+info:
+  title: NetBox DCIM subset (SQE team spec)
+  version: "4.7.5-baseline-7d89795"
+  description: >
+    Hand-written spec of the two workflows under test. Constraints mirror NetBox source
+    (dcim/models/racks.py, devices.py, constants.py). Cross-field rules (overlap, fit) are
+    NOT expressible here and are covered by dedicated tests.
+servers:
+  - url: http://127.0.0.1:8000
+security:
+  - tokenAuth: []
+paths:
+  /api/dcim/racks/:
+    post:
+      operationId: createRack
+      summary: Create rack (WF1)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RackRequest'}
+      responses:
+        '201': {description: Created}
+        '400': {description: Validation error}
+        '403': {description: Permission denied}
+    get:
+      operationId: listRacks
+      responses: {'200': {description: OK}}
+  /api/dcim/racks/{id}/:
+    get:
+      operationId: getRack
+      parameters: [{name: id, in: path, required: true, schema: {type: integer}}]
+      responses: {'200': {description: OK}, '404': {description: Not found}}
+    patch:
+      operationId: updateRack
+      parameters: [{name: id, in: path, required: true, schema: {type: integer}}]
+      requestBody:
+        content: {application/json: {schema: {$ref: '#/components/schemas/RackRequest'}}}
+      responses: {'200': {description: OK}, '400': {description: Validation error}, '403': {description: Denied}}
+    delete:
+      operationId: deleteRack
+      parameters: [{name: id, in: path, required: true, schema: {type: integer}}]
+      responses: {'204': {description: Deleted}, '403': {description: Denied}}
+  /api/dcim/devices/:
+    post:
+      operationId: createDevice
+      summary: Place device in rack (WF2)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DeviceRequest'}
+      responses:
+        '201': {description: Created}
+        '400': {description: Validation error}
+        '403': {description: Permission denied}
+    get:
+      operationId: listDevices
+      responses: {'200': {description: OK}}
+  /api/dcim/devices/{id}/:
+    get:
+      operationId: getDevice
+      parameters: [{name: id, in: path, required: true, schema: {type: integer}}]
+      responses: {'200': {description: OK}, '404': {description: Not found}}
+    patch:
+      operationId: updateDevice
+      parameters: [{name: id, in: path, required: true, schema: {type: integer}}]
+      requestBody:
+        content: {application/json: {schema: {$ref: '#/components/schemas/DeviceRequest'}}}
+      responses: {'200': {description: OK}, '400': {description: Validation error}, '403': {description: Denied}}
+components:
+  securitySchemes:
+    tokenAuth: {type: apiKey, in: header, name: Authorization}
+  schemas:
+    RackRequest:
+      type: object
+      required: [name, site]
+      properties:
+        name:   {type: string, minLength: 1, maxLength: 100, x-unique: true, x-example: rack-base}
+        site:   {type: integer, minimum: 1, x-ref: site, x-example: 1}
+        u_height: {type: integer, minimum: 1, maximum: 100, x-example: 12}
+        status: {type: string, enum: [reserved, available, planned, active, deprecated], x-example: active}
+    DeviceRequest:
+      type: object
+      required: [device_type, role, site]
+      properties:
+        name:        {type: string, maxLength: 64, nullable: true, x-null-expect: accept, x-unique: true, x-example: dev-base}
+        device_type: {type: integer, minimum: 1, x-ref: device_type_2u, x-example: 1}
+        role:        {type: integer, minimum: 1, x-ref: role, x-example: 1}
+        site:        {type: integer, minimum: 1, x-ref: site, x-example: 1}
+        rack:        {type: integer, minimum: 1, x-ref: rack, x-null-expect: reject, x-example: 1}
+        position:    {type: number, minimum: 1, maximum: 100.5, multipleOf: 0.5, x-effective-maximum: 11, x-null-expect: accept, x-example: 1}
+        face:        {type: string, enum: [front, rear], x-null-expect: reject, x-example: front}
+        status:      {type: string, enum: [offline, active, planned, staged, failed, inventory, decommissioning], x-example: active}

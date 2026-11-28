@@ -1,0 +1,511 @@
+{
+ "path": "/api/dcim/racks/",
+ "method": "POST",
+ "cases": [
+  {
+   "field": "*",
+   "technique": "EP",
+   "label": "valid-baseline",
+   "value": null,
+   "expect": "accept",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": 12,
+    "status": "active"
+   },
+   "id": "createRack-001"
+  },
+  {
+   "field": "name",
+   "technique": "BVA",
+   "label": "len-min-1",
+   "value": "",
+   "expect": "reject",
+   "body": {
+    "name": "",
+    "site": 1,
+    "u_height": 12,
+    "status": "active"
+   },
+   "unique": true,
+   "id": "createRack-002"
+  },
+  {
+   "field": "name",
+   "technique": "BVA",
+   "label": "len-min",
+   "value": "a",
+   "expect": "accept",
+   "body": {
+    "name": "a",
+    "site": 1,
+    "u_height": 12,
+    "status": "active"
+   },
+   "unique": true,
+   "id": "createRack-003"
+  },
+  {
+   "field": "name",
+   "technique": "BVA",
+   "label": "len-min+1",
+   "value": "aa",
+   "expect": "accept",
+   "body": {
+    "name": "aa",
+    "site": 1,
+    "u_height": 12,
+    "status": "active"
+   },
+   "unique": true,
+   "id": "createRack-004"
+  },
+  {
+   "field": "name",
+   "technique": "BVA",
+   "label": "len-max-1",
+   "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "expect": "accept",
+   "body": {
+    "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "site": 1,
+    "u_height": 12,
+    "status": "active"
+   },
+   "unique": true,
+   "id": "createRack-005"
+  },
+  {
+   "field": "name",
+   "technique": "BVA",
+   "label": "len-max",
+   "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "expect": "accept",
+   "body": {
+    "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "site": 1,
+    "u_height": 12,
+    "status": "active"
+   },
+   "unique": true,
+   "id": "createRack-006"
+  },
+  {
+   "field": "name",
+   "technique": "BVA",
+   "label": "len-max+1",
+   "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "expect": "reject",
+   "body": {
+    "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "site": 1,
+    "u_height": 12,
+    "status": "active"
+   },
+   "unique": true,
+   "id": "createRack-007"
+  },
+  {
+   "field": "name",
+   "technique": "EP",
+   "label": "invalid-type-int",
+   "value": 123,
+   "expect": "reject",
+   "body": {
+    "name": 123,
+    "site": 1,
+    "u_height": 12,
+    "status": "active"
+   },
+   "unique": true,
+   "id": "createRack-008"
+  },
+  {
+   "field": "name",
+   "technique": "EP",
+   "label": "invalid-null",
+   "value": null,
+   "expect": "reject",
+   "body": {
+    "name": null,
+    "site": 1,
+    "u_height": 12,
+    "status": "active"
+   },
+   "unique": true,
+   "id": "createRack-009"
+  },
+  {
+   "field": "name",
+   "technique": "EP",
+   "label": "invalid-missing-required",
+   "value": "<missing>",
+   "expect": "reject",
+   "body": {
+    "site": 1,
+    "u_height": 12,
+    "status": "active"
+   },
+   "id": "createRack-010"
+  },
+  {
+   "field": "site",
+   "technique": "EP",
+   "label": "valid-existing-id",
+   "value": 1,
+   "expect": "accept",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": 12,
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createRack-011"
+  },
+  {
+   "field": "site",
+   "technique": "EP",
+   "label": "invalid-zero",
+   "value": 0,
+   "expect": "reject",
+   "body": {
+    "name": "rack-base",
+    "site": 0,
+    "u_height": 12,
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createRack-012"
+  },
+  {
+   "field": "site",
+   "technique": "EP",
+   "label": "invalid-nonexistent-id",
+   "value": 999999,
+   "expect": "reject",
+   "body": {
+    "name": "rack-base",
+    "site": 999999,
+    "u_height": 12,
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createRack-013"
+  },
+  {
+   "field": "site",
+   "technique": "EP",
+   "label": "invalid-type-string",
+   "value": "abc",
+   "expect": "reject",
+   "body": {
+    "name": "rack-base",
+    "site": "abc",
+    "u_height": 12,
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createRack-014"
+  },
+  {
+   "field": "site",
+   "technique": "EP",
+   "label": "invalid-null",
+   "value": null,
+   "expect": "reject",
+   "body": {
+    "name": "rack-base",
+    "site": null,
+    "u_height": 12,
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createRack-015"
+  },
+  {
+   "field": "site",
+   "technique": "EP",
+   "label": "invalid-missing-required",
+   "value": "<missing>",
+   "expect": "reject",
+   "body": {
+    "name": "rack-base",
+    "u_height": 12,
+    "status": "active"
+   },
+   "id": "createRack-016"
+  },
+  {
+   "field": "u_height",
+   "technique": "BVA",
+   "label": "min-1",
+   "value": 0,
+   "expect": "reject",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": 0,
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createRack-017"
+  },
+  {
+   "field": "u_height",
+   "technique": "BVA",
+   "label": "min",
+   "value": 1,
+   "expect": "accept",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": 1,
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createRack-018"
+  },
+  {
+   "field": "u_height",
+   "technique": "BVA",
+   "label": "min+1",
+   "value": 2,
+   "expect": "accept",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": 2,
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createRack-019"
+  },
+  {
+   "field": "u_height",
+   "technique": "BVA",
+   "label": "max-1",
+   "value": 99,
+   "expect": "accept",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": 99,
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createRack-020"
+  },
+  {
+   "field": "u_height",
+   "technique": "BVA",
+   "label": "max",
+   "value": 100,
+   "expect": "accept",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": 100,
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createRack-021"
+  },
+  {
+   "field": "u_height",
+   "technique": "BVA",
+   "label": "max+1",
+   "value": 101,
+   "expect": "reject",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": 101,
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createRack-022"
+  },
+  {
+   "field": "u_height",
+   "technique": "EP",
+   "label": "valid-mid",
+   "value": 50,
+   "expect": "accept",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": 50,
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createRack-023"
+  },
+  {
+   "field": "u_height",
+   "technique": "EP",
+   "label": "invalid-non-integer",
+   "value": 1.5,
+   "expect": "reject",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": 1.5,
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createRack-024"
+  },
+  {
+   "field": "u_height",
+   "technique": "EP",
+   "label": "invalid-type-string",
+   "value": "abc",
+   "expect": "reject",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": "abc",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createRack-025"
+  },
+  {
+   "field": "u_height",
+   "technique": "EP",
+   "label": "invalid-null",
+   "value": null,
+   "expect": "reject",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": null,
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createRack-026"
+  },
+  {
+   "field": "status",
+   "technique": "EP",
+   "label": "valid-enum-reserved",
+   "value": "reserved",
+   "expect": "accept",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": 12,
+    "status": "reserved"
+   },
+   "unique": false,
+   "id": "createRack-027"
+  },
+  {
+   "field": "status",
+   "technique": "EP",
+   "label": "valid-enum-available",
+   "value": "available",
+   "expect": "accept",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": 12,
+    "status": "available"
+   },
+   "unique": false,
+   "id": "createRack-028"
+  },
+  {
+   "field": "status",
+   "technique": "EP",
+   "label": "valid-enum-planned",
+   "value": "planned",
+   "expect": "accept",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": 12,
+    "status": "planned"
+   },
+   "unique": false,
+   "id": "createRack-029"
+  },
+  {
+   "field": "status",
+   "technique": "EP",
+   "label": "valid-enum-active",
+   "value": "active",
+   "expect": "accept",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": 12,
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createRack-030"
+  },
+  {
+   "field": "status",
+   "technique": "EP",
+   "label": "valid-enum-deprecated",
+   "value": "deprecated",
+   "expect": "accept",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": 12,
+    "status": "deprecated"
+   },
+   "unique": false,
+   "id": "createRack-031"
+  },
+  {
+   "field": "status",
+   "technique": "EP",
+   "label": "invalid-enum",
+   "value": "not-a-choice",
+   "expect": "reject",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": 12,
+    "status": "not-a-choice"
+   },
+   "unique": false,
+   "id": "createRack-032"
+  },
+  {
+   "field": "status",
+   "technique": "EP",
+   "label": "invalid-type-int",
+   "value": 123,
+   "expect": "reject",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": 12,
+    "status": 123
+   },
+   "unique": false,
+   "id": "createRack-033"
+  },
+  {
+   "field": "status",
+   "technique": "EP",
+   "label": "invalid-null",
+   "value": null,
+   "expect": "reject",
+   "body": {
+    "name": "rack-base",
+    "site": 1,
+    "u_height": 12,
+    "status": null
+   },
+   "unique": false,
+   "id": "createRack-034"
+  }
+ ]
+}

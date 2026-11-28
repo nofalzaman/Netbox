@@ -1,0 +1,3 @@
+# Known deviations of NetBox from the spec (verified by strict xfail: the test FAILS if the behaviour changes).
+- {op: createRack,   field: name, label: invalid-type-int, defect: DEF-001, note: "integer name 123 silently coerced to string '123' (201) instead of 400"}
+- {op: createDevice, field: name, label: invalid-type-int, defect: DEF-001, note: "integer name 123 silently coerced to string '123' (201) instead of 400"}

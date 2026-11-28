@@ -1,0 +1,1044 @@
+{
+ "path": "/api/dcim/devices/",
+ "method": "POST",
+ "cases": [
+  {
+   "field": "*",
+   "technique": "EP",
+   "label": "valid-baseline",
+   "value": null,
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "id": "createDevice-001"
+  },
+  {
+   "field": "name",
+   "technique": "BVA",
+   "label": "len-max-1",
+   "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "expect": "accept",
+   "body": {
+    "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": true,
+   "id": "createDevice-002"
+  },
+  {
+   "field": "name",
+   "technique": "BVA",
+   "label": "len-max",
+   "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "expect": "accept",
+   "body": {
+    "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": true,
+   "id": "createDevice-003"
+  },
+  {
+   "field": "name",
+   "technique": "BVA",
+   "label": "len-max+1",
+   "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "expect": "reject",
+   "body": {
+    "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": true,
+   "id": "createDevice-004"
+  },
+  {
+   "field": "name",
+   "technique": "EP",
+   "label": "valid-empty",
+   "value": "",
+   "expect": "accept",
+   "body": {
+    "name": "",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": true,
+   "id": "createDevice-005"
+  },
+  {
+   "field": "name",
+   "technique": "EP",
+   "label": "invalid-type-int",
+   "value": 123,
+   "expect": "reject",
+   "body": {
+    "name": 123,
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": true,
+   "id": "createDevice-006"
+  },
+  {
+   "field": "name",
+   "technique": "EP",
+   "label": "invalid-null",
+   "value": null,
+   "expect": "accept",
+   "body": {
+    "name": null,
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": true,
+   "id": "createDevice-007"
+  },
+  {
+   "field": "device_type",
+   "technique": "EP",
+   "label": "valid-existing-id",
+   "value": 1,
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-008"
+  },
+  {
+   "field": "device_type",
+   "technique": "EP",
+   "label": "invalid-zero",
+   "value": 0,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 0,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-009"
+  },
+  {
+   "field": "device_type",
+   "technique": "EP",
+   "label": "invalid-nonexistent-id",
+   "value": 999999,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 999999,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-010"
+  },
+  {
+   "field": "device_type",
+   "technique": "EP",
+   "label": "invalid-type-string",
+   "value": "abc",
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": "abc",
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-011"
+  },
+  {
+   "field": "device_type",
+   "technique": "EP",
+   "label": "invalid-null",
+   "value": null,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": null,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-012"
+  },
+  {
+   "field": "device_type",
+   "technique": "EP",
+   "label": "invalid-missing-required",
+   "value": "<missing>",
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "id": "createDevice-013"
+  },
+  {
+   "field": "role",
+   "technique": "EP",
+   "label": "valid-existing-id",
+   "value": 1,
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-014"
+  },
+  {
+   "field": "role",
+   "technique": "EP",
+   "label": "invalid-zero",
+   "value": 0,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 0,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-015"
+  },
+  {
+   "field": "role",
+   "technique": "EP",
+   "label": "invalid-nonexistent-id",
+   "value": 999999,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 999999,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-016"
+  },
+  {
+   "field": "role",
+   "technique": "EP",
+   "label": "invalid-type-string",
+   "value": "abc",
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": "abc",
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-017"
+  },
+  {
+   "field": "role",
+   "technique": "EP",
+   "label": "invalid-null",
+   "value": null,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": null,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-018"
+  },
+  {
+   "field": "role",
+   "technique": "EP",
+   "label": "invalid-missing-required",
+   "value": "<missing>",
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "id": "createDevice-019"
+  },
+  {
+   "field": "site",
+   "technique": "EP",
+   "label": "valid-existing-id",
+   "value": 1,
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-020"
+  },
+  {
+   "field": "site",
+   "technique": "EP",
+   "label": "invalid-zero",
+   "value": 0,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 0,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-021"
+  },
+  {
+   "field": "site",
+   "technique": "EP",
+   "label": "invalid-nonexistent-id",
+   "value": 999999,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 999999,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-022"
+  },
+  {
+   "field": "site",
+   "technique": "EP",
+   "label": "invalid-type-string",
+   "value": "abc",
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": "abc",
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-023"
+  },
+  {
+   "field": "site",
+   "technique": "EP",
+   "label": "invalid-null",
+   "value": null,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": null,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-024"
+  },
+  {
+   "field": "site",
+   "technique": "EP",
+   "label": "invalid-missing-required",
+   "value": "<missing>",
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "id": "createDevice-025"
+  },
+  {
+   "field": "rack",
+   "technique": "EP",
+   "label": "valid-existing-id",
+   "value": 1,
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-026"
+  },
+  {
+   "field": "rack",
+   "technique": "EP",
+   "label": "invalid-zero",
+   "value": 0,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 0,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-027"
+  },
+  {
+   "field": "rack",
+   "technique": "EP",
+   "label": "invalid-nonexistent-id",
+   "value": 999999,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 999999,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-028"
+  },
+  {
+   "field": "rack",
+   "technique": "EP",
+   "label": "invalid-type-string",
+   "value": "abc",
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": "abc",
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-029"
+  },
+  {
+   "field": "rack",
+   "technique": "EP",
+   "label": "invalid-null",
+   "value": null,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": null,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-030"
+  },
+  {
+   "field": "position",
+   "technique": "BVA",
+   "label": "min-1",
+   "value": 0.5,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 0.5,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-031"
+  },
+  {
+   "field": "position",
+   "technique": "BVA",
+   "label": "min",
+   "value": 1,
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-032"
+  },
+  {
+   "field": "position",
+   "technique": "BVA",
+   "label": "min+1",
+   "value": 1.5,
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1.5,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-033"
+  },
+  {
+   "field": "position",
+   "technique": "BVA",
+   "label": "max-1",
+   "value": 10.5,
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 10.5,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-034"
+  },
+  {
+   "field": "position",
+   "technique": "BVA",
+   "label": "max",
+   "value": 11,
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 11,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-035"
+  },
+  {
+   "field": "position",
+   "technique": "BVA",
+   "label": "max+1",
+   "value": 11.5,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 11.5,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-036"
+  },
+  {
+   "field": "position",
+   "technique": "EP",
+   "label": "valid-mid",
+   "value": 6,
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 6,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-037"
+  },
+  {
+   "field": "position",
+   "technique": "EP",
+   "label": "invalid-not-multiple",
+   "value": 1.25,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1.25,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-038"
+  },
+  {
+   "field": "position",
+   "technique": "EP",
+   "label": "invalid-type-string",
+   "value": "abc",
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": "abc",
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-039"
+  },
+  {
+   "field": "position",
+   "technique": "EP",
+   "label": "invalid-null",
+   "value": null,
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": null,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-040"
+  },
+  {
+   "field": "face",
+   "technique": "EP",
+   "label": "valid-enum-front",
+   "value": "front",
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-041"
+  },
+  {
+   "field": "face",
+   "technique": "EP",
+   "label": "valid-enum-rear",
+   "value": "rear",
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "rear",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-042"
+  },
+  {
+   "field": "face",
+   "technique": "EP",
+   "label": "invalid-enum",
+   "value": "not-a-choice",
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "not-a-choice",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-043"
+  },
+  {
+   "field": "face",
+   "technique": "EP",
+   "label": "invalid-type-int",
+   "value": 123,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": 123,
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-044"
+  },
+  {
+   "field": "face",
+   "technique": "EP",
+   "label": "invalid-null",
+   "value": null,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": null,
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-045"
+  },
+  {
+   "field": "status",
+   "technique": "EP",
+   "label": "valid-enum-offline",
+   "value": "offline",
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "offline"
+   },
+   "unique": false,
+   "id": "createDevice-046"
+  },
+  {
+   "field": "status",
+   "technique": "EP",
+   "label": "valid-enum-active",
+   "value": "active",
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "active"
+   },
+   "unique": false,
+   "id": "createDevice-047"
+  },
+  {
+   "field": "status",
+   "technique": "EP",
+   "label": "valid-enum-planned",
+   "value": "planned",
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "planned"
+   },
+   "unique": false,
+   "id": "createDevice-048"
+  },
+  {
+   "field": "status",
+   "technique": "EP",
+   "label": "valid-enum-staged",
+   "value": "staged",
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "staged"
+   },
+   "unique": false,
+   "id": "createDevice-049"
+  },
+  {
+   "field": "status",
+   "technique": "EP",
+   "label": "valid-enum-failed",
+   "value": "failed",
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "failed"
+   },
+   "unique": false,
+   "id": "createDevice-050"
+  },
+  {
+   "field": "status",
+   "technique": "EP",
+   "label": "valid-enum-inventory",
+   "value": "inventory",
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "inventory"
+   },
+   "unique": false,
+   "id": "createDevice-051"
+  },
+  {
+   "field": "status",
+   "technique": "EP",
+   "label": "valid-enum-decommissioning",
+   "value": "decommissioning",
+   "expect": "accept",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "decommissioning"
+   },
+   "unique": false,
+   "id": "createDevice-052"
+  },
+  {
+   "field": "status",
+   "technique": "EP",
+   "label": "invalid-enum",
+   "value": "not-a-choice",
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": "not-a-choice"
+   },
+   "unique": false,
+   "id": "createDevice-053"
+  },
+  {
+   "field": "status",
+   "technique": "EP",
+   "label": "invalid-type-int",
+   "value": 123,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": 123
+   },
+   "unique": false,
+   "id": "createDevice-054"
+  },
+  {
+   "field": "status",
+   "technique": "EP",
+   "label": "invalid-null",
+   "value": null,
+   "expect": "reject",
+   "body": {
+    "name": "dev-base",
+    "device_type": 1,
+    "role": 1,
+    "site": 1,
+    "rack": 1,
+    "position": 1,
+    "face": "front",
+    "status": null
+   },
+   "unique": false,
+   "id": "createDevice-055"
+  }
+ ]
+}
