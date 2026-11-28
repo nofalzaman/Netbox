@@ -1,0 +1,22 @@
+{
+  "name": "sqe-netbox-e2e",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "pw:install": "playwright install chromium",
+    "test": "playwright test",
+    "test:uc": "playwright test tests/uc",
+    "test:a11y": "playwright test tests/a11y_axe.spec.ts",
+    "report": "playwright show-report report",
+    "lh": "node lighthouse/run_lighthouse.mjs",
+    "a11y:summary": "node a11y_summary.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "chrome-launcher": "^1.1.2",
+    "lighthouse": "^12.2.0",
+    "typescript": "^5.6.0"
+  }
+}

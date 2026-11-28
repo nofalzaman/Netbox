@@ -1,0 +1,1 @@
+Discarded attempt 1 (invalid): warm-up and measured scenarios shared a rack, so the first measured placements collided (HTTP 400 at the same instant in both runs). Fixed by giving each scenario its own racks. Kept only for transparency; NOT used in the report.

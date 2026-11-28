@@ -1,0 +1,47 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{name:place,phase:measured}
+    ✗ 'p(95)<500' p(95)=584.66ms
+
+    http_reqs{name:place,phase:measured}
+    ✓ 'count>=0' count=133
+
+    unexpected_failures{phase:measured}
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 157     2.196642/s
+    checks_succeeded...: 100.00% 157 out of 157
+    checks_failed......: 0.00%   0 out of 157
+
+    ✓ placement created (201)
+
+    CUSTOM
+    unexpected_failures...............: 0.00%  0 out of 157
+      { phase:measured }..............: 0.00%  0 out of 133
+
+    HTTP
+    http_req_duration.................: avg=221.79ms min=83.8ms   med=211.84ms p(90)=263.79ms p(95)=316.39ms max=711.51ms
+      { expected_response:true }......: avg=221.79ms min=83.8ms   med=211.84ms p(90)=263.79ms p(95)=316.39ms max=711.51ms
+      { name:place,phase:measured }...: avg=213.45ms min=155.86ms med=175.79ms p(90)=219.91ms p(95)=584.66ms max=711.51ms
+    http_req_failed...................: 0.00%  0 out of 323
+    http_reqs.........................: 323    4.519205/s
+      { name:place,phase:measured }...: 133    1.860849/s
+
+    EXECUTION
+    iteration_duration................: avg=447.48ms min=363.94ms med=411.85ms p(90)=507.97ms p(95)=796.76ms max=1.03s   
+    iterations........................: 157    2.196642/s
+    vus...............................: 0      min=0        max=2
+    vus_max...........................: 2      min=2        max=2
+
+    NETWORK
+    data_received.....................: 470 kB 6.6 kB/s
+    data_sent.........................: 92 kB  1.3 kB/s
+
+
+
+time="2026-11-27T19:12:28Z" level=error msg="thresholds on metrics 'http_req_duration{name:place,phase:measured}' have been crossed"
