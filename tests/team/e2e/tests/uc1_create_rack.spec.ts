@@ -9,6 +9,18 @@ test.describe('technician', () => {
   test.use({ storageState: '.auth/technician.json' });
   const open = (page: any) => page.goto(`/dcim/racks/add/?site=${I.site}`);
 
+  test('rack outer dimensions have visible labels associated with each control', async ({ page }) => {
+    await open(page);
+    for (const dimension of ['width', 'height', 'depth']) {
+      const id = `id_outer_${dimension}`;
+      const label = page.locator(`label[for="${id}"]`);
+      await expect(label).toBeVisible();
+      await expect(label).toHaveText(new RegExp(`outer ${dimension}`, 'i'));
+      await expect(page.getByRole('spinbutton', { name: new RegExp(`^outer ${dimension}$`, 'i') })).toHaveAttribute('id', id);
+    }
+    await expect(page.getByRole('combobox', { name: 'Outer unit', exact: true })).toBeVisible();
+  });
+
   test('UC1-MAIN create a 12U rack: confirmation shown, rack persisted with 0 devices', async ({ page }) => {
     const name = uniq('uc1'); await open(page);
     await page.locator('#id_name').fill(name); await page.locator('#id_u_height').fill('12'); await createBtn(page).click();

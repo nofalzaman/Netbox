@@ -18,7 +18,7 @@ Usability variant (UC-2 keyboard test): Tab order Name -> Role -> Device type ->
 Actor: technician. Pre: server mounted at U10. Post: new position or none; old units free.
 Main: edit device, set position=5, save; elevation shows U5-U6, U10-U11 free.
 Alt-A1: clear position (rack-only) -> S1. Alt-A2: remove rack -> S0 (also clear position/face). Alt-A3: move to overlapping own units (U9, overlaps itself) -> allowed (exclude self).
-Exc-E1: move onto occupied U -> 400, unchanged. Exc-E2: set rack=null while keeping position -> error. Exc-E3: auditor edit -> denied.
+Exc-E1: move onto occupied U -> 400, unchanged. Exc-E2: a raw API write setting rack=null while keeping position is rejected (API_X_015); the UI prevents this inconsistent state by clearing dependent placement values when the rack is removed. Exc-E3: auditor edit -> denied.
 
 ## UC-4 Resize rack and audit occupancy (FR-13, FR-14, BR-1, BR-4)
 Actors: technician (resize), auditor (audit). Pre: rack with server at U11-U12.

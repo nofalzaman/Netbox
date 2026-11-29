@@ -1,7 +1,7 @@
 """Cross-workflow API/integration tests: WF1 (rack) x WF2 (device placement) on the shared rack record.
 Covers rule rejections, invalid transitions, repeated requests, permissions and read-back after success AND rejection."""
 import pytest, requests
-from conftest import BASE, uniq, hdr
+from conftest import BASE, uniq
 
 def devices_in(api, rack_id): return api.get(f'/api/dcim/devices/?rack_id={rack_id}&limit=100').json()['results']
 def rack_of(api, rid): return api.get(f'/api/dcim/racks/{rid}/').json()
@@ -105,6 +105,9 @@ def test_API_X_014_allowed_state_transitions(tech, ids, make_rack):
     did = r.json()['id']; U = f'/api/dcim/devices/{did}/'
     try:
         assert tech.patch(U, {'rack': rk['id']}).status_code == 200                                              # S0 -> S1
+        assert tech.patch(U, {'rack': None}).status_code == 200                                                  # S1 -> S0
+        assert tech.get(U).json()['rack'] is None
+        assert tech.patch(U, {'rack': rk['id']}).status_code == 200                                              # S0 -> S1
         assert tech.patch(U, {'position': 10, 'face': 'front'}).status_code == 200                               # S1 -> S2
         assert tech.patch(U, {'position': 5}).status_code == 200                                                 # S2 -> S2 (move)
         assert float(tech.get(U).json()['position']) == 5
@@ -115,18 +118,36 @@ def test_API_X_014_allowed_state_transitions(tech, ids, make_rack):
     finally: tech.delete(U)
 
 def test_API_X_015_disallowed_transitions_rejected_state_unchanged(tech, ids, make_rack, make_device):
-    rk = make_rack(12); d0 = tech.post('/api/dcim/devices/', body(ids)).json()['id']
-    U0 = f'/api/dcim/devices/{d0}/'
-    d2 = make_device(rk['id'], 10).json()['id']; U2 = f'/api/dcim/devices/{d2}/'
+    rack = make_rack(12)
+    created = tech.post('/api/dcim/devices/', body(ids))
+    assert created.status_code == 201, created.text
+    unmounted_url = f"/api/dcim/devices/{created.json()['id']}/"
+
+    def assert_placement(url, rack_id, position, face):
+        response = tech.get(url)
+        assert response.status_code == 200, response.text
+        device = response.json()
+        assert (device['rack']['id'] if device['rack'] else None) == rack_id
+        assert (float(device['position']) if device['position'] is not None else None) == position
+        assert (device['face']['value'] if device['face'] else None) == face
+
     try:
-        assert tech.patch(U0, {'position': 5, 'face': 'front'}).status_code == 400                              # S0: position without rack
-        assert tech.get(U0).json()['rack'] is None
-        assert tech.patch(U0, {'rack': rk['id'], 'position': 5}).status_code == 400                              # S1: position without face
-        assert tech.get(U0).json()['rack'] is None
-        assert tech.patch(U2, {'position': 12}).status_code == 400                                               # S2: out of range
-        assert tech.patch(U2, {'rack': None}).status_code == 400                                                 # S2: rack removed, position/face kept
-        g = tech.get(U2).json(); assert float(g['position']) == 10 and g['rack']['id'] == rk['id']
-    finally: tech.delete(U0)
+        assert_placement(unmounted_url, None, None, None)
+        assert tech.patch(unmounted_url, {'position': 5, 'face': 'front'}).status_code == 400
+        assert_placement(unmounted_url, None, None, None)
+
+        assert tech.patch(unmounted_url, {'rack': rack['id']}).status_code == 200
+        assert_placement(unmounted_url, rack['id'], None, None)
+        assert tech.patch(unmounted_url, {'position': 5}).status_code == 400
+        assert_placement(unmounted_url, rack['id'], None, None)
+
+        mounted = make_device(rack['id'], 10).json()
+        mounted_url = f"/api/dcim/devices/{mounted['id']}/"
+        for invalid_change in ({'position': 12}, {'rack': None}):
+            assert tech.patch(mounted_url, invalid_change).status_code == 400
+            assert_placement(mounted_url, rack['id'], 10, 'front')
+    finally:
+        tech.delete(unmounted_url)
 
 def test_API_X_016_move_to_occupied_rejected_and_original_kept(tech, ids, make_rack, make_device):
     rk = make_rack(12); a = make_device(rk['id'], 10).json(); b = make_device(rk['id'], 4).json()

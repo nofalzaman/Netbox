@@ -36,10 +36,12 @@ test.describe('technician', () => {
     await saveBtn(page).click(); await expect(page.getByText(NOT_ENOUGH_SPACE('U6'))).toBeVisible();
     expect(Number((await get(d.id)).position)).toBe(10);
   });
-  test('UC3-EXC2 removing the rack but keeping the position/face is rejected', async ({ page }) => {
-    const { rk, d } = await setup(); await page.goto(`/dcim/devices/${d.id}/edit/`); await clearSelect(page, '#id_rack'); await saveBtn(page).click();
-    await expect(page.locator('.invalid-feedback, .alert-danger').first()).toBeVisible();
-    const g = await get(d.id); expect(g.rack.id).toBe(rk.id); expect(Number(g.position)).toBe(10);
+  test('UC3-EXC2 clearing the rack prevents an inconsistent mounted state', async ({ page }) => {
+    const { d } = await setup(); await page.goto(`/dcim/devices/${d.id}/edit/`); await clearSelect(page, '#id_rack'); await saveBtn(page).click();
+    await expect(toast(page)).toContainText(`Modified device ${d.name}`);
+    // The UI clears dependent placement values. Raw inconsistent API writes are
+    // separately rejected, with the original state verified by API_X_015.
+    const g = await get(d.id); expect(g.rack).toBeNull(); expect(g.position).toBeNull(); expect(g.face).toBeNull();
   });
 });
 test.describe('auditor', () => {

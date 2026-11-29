@@ -1,5 +1,5 @@
 # 10 - Browser end-to-end, usability/accessibility and defensive security (Phase 6)
-Code: `e2e/` (Playwright Test + @axe-core/playwright, TypeScript). 47 tests (44 + 3 login setups) listed by `npx playwright test --list`, type-checked with `tsc`. **The sandbox cannot download a browser, so these tests have not been executed yet - Aoun runs them first (see "Run it").**
+Code: `e2e/` (Playwright Test + @axe-core/playwright, TypeScript). **Fresh run on 28 November 2026: all 47 tests passed, with zero skipped, unexpected or flaky results.** TypeScript also passed. See `../evidence/live-20261128/playwright-final-report/` and the [verification tracker](12_verification_and_evidence.md) for raw results and failed-attempt history.
 ## 1. UI facts verified against the live app (HTTP probe `scripts/ui_probe.py`)
 | Item | Verified value |
 |---|---|
@@ -14,7 +14,7 @@ Code: `e2e/` (Playwright Test + @axe-core/playwright, TypeScript). 47 tests (44 
 | Auditor | `/dcim/racks/add/`, `/dcim/devices/add/`, `*/edit/` -> HTTP 403 "You do not have permission to access this page."; rack detail 200 without Edit/Delete; technician sees Edit and Delete |
 | Anonymous | `/dcim/racks/` -> 302 `/login/?next=/dcim/racks/` |
 | Admin screens | `/users/users/`: technician 403, sqe_admin 200 |
-Not yet verified (needs a real browser): TomSelect DOM selectors (`#id_position + .ts-wrapper .ts-control`, option role), the exact toast text for edits ("Modified rack/device <name>"), UC2-EXC3 (clearing face after choosing a position), and the keyboard focus order. These are the first things to check if a test fails: use `npx playwright codegen http://127.0.0.1:8000` to re-record the selector.
+The real Chromium run verified TomSelect selectors, edit toasts and keyboard focus order. Token API helpers now exclude inherited browser session cookies to avoid unintended CSRF authentication. Edit/Delete are buttons. Clearing a rack normalizes the UI placement; inconsistent raw API writes remain rejected by API_X_015. UC2-EXC3 suppresses the face-change event and verifies position U10 remains selected before submitting the intentionally inconsistent form, eliminating a race with the UI's normal dependent-field clearing.
 ## 2. Run it (Aoun; ~10 minutes)
     cd tests/team/e2e && npm install && npx playwright install chromium
     # NetBox running (scripts/start.sh), data seeded (scripts/seed.py)
@@ -24,7 +24,7 @@ Not yet verified (needs a real browser): TomSelect DOM selectors (`#id_position 
     LH_TAG=before npm run lh                  # Lighthouse a11y/best-practices/SEO -> results/lh_before_*.{json,html}
     node a11y_summary.mjs before              # merged issue table (an issue found by both tools counted once)
     # security: Docker needed
-    NB_HOST=<your LAN IP> ./zap/run_zap_passive.sh
+    ./zap/run_zap_passive.sh
 After the first run send me `results/` and any failing test names; I fix selectors and write the before/after accessibility fix (Section 3 asks to fix one screen and re-run both tools).
 ## 3. Test inventory
 | Spec | Tests | Covers |

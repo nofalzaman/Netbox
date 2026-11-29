@@ -37,3 +37,17 @@ Why the MCC/MC-DC test count follows from it: 4 MC/DC tests for the 3-condition 
 2. `SONAR_TOKEN=<token> tests/team/static/run_sonar.sh` (runs unit tests with coverage and the scanner).
 3. Record in the report, for `netbox/dcim` and for the business-rule files: Lines of code, Cyclomatic + Cognitive complexity, Duplications %, Code smells, Bugs, Vulnerabilities, Security hotspots, Coverage %, Technical debt, Reliability / Security / Maintainability ratings. For each, one sentence on what it shows. Expected talking points: Device.clean complexity; low coverage of whole `dcim` (because only the placement module is tested - say so honestly); duplication in model code.
 4. Screenshot the dashboard (evidence) - **manual step for Aoun/Nofal**.
+
+## Saved local SonarQube results
+
+The verified local project is `sqe-netbox-dcim`. The saved gate returned **OK**, with zero new violations against a maximum of zero. GitHub Actions verification is pending.
+
+| Metric | Saved value | Interpretation |
+|---|---:|---|
+| Coverage | 3.8% | Uses the full scanned DCIM scope. The scoped business-rule coverage gate passed separately. |
+| Cyclomatic complexity | 2,737 | Aggregate across the scanned scope. The Radon and manual function-level value for `Rack.get_available_units` is 11. The saved Sonar export has no function-level measurement. |
+| Cognitive complexity | 2,923 | Aggregate measure of control-flow understandability in the scanned scope. |
+| Bugs / code smells | 0 / 0 | Counts recorded by the scan profile. |
+| Vulnerabilities / security hotspots | 1 / 0 | One reported vulnerability remains to be reviewed by the SonarQube owner. |
+
+Keep the [metrics export](../evidence/live-20261128/sonar-metrics.json) and [quality-gate response](../evidence/live-20261128/sonar-quality-gate.json). Aoun owns the dashboard screenshot and finding triage.

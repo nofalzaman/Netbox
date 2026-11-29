@@ -430,6 +430,9 @@ class RackForm(TenancyForm, PrimaryModelForm):
             )
             self.fields['form_factor'].help_text = deprecation_warning
             self.fields['width'].help_text = deprecation_warning
+            self.fields['outer_width'].help_text = format_html(
+                '{}<br>{}', self.fields['outer_width'].help_text, deprecation_warning
+            )
 
             self.fieldsets = (
                 *self.fieldsets,
@@ -438,11 +441,10 @@ class RackForm(TenancyForm, PrimaryModelForm):
                     'width',
                     'starting_unit',
                     'u_height',
-                    InlineFields(
-                        'outer_width', 'outer_height', 'outer_depth', 'outer_unit',
-                        label=_('Outer Dimensions'),
-                        help_text=deprecation_warning,
-                    ),
+                    'outer_width',
+                    'outer_height',
+                    'outer_depth',
+                    'outer_unit',
                     InlineFields(
                         'weight', 'max_weight', 'weight_unit', label=_('Weight'),
                     ),

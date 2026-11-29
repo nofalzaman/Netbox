@@ -1,4 +1,8 @@
 # 11 - Performance and recovery (Phase 7)
+
+Fresh team-machine run, 28 November 2026: all four benchmarks completed at the original protocol limits. 1 VU p95 **268/250 ms** passed; 5 VUs p95 **1,256/1,296 ms** failed the 1,000 ms limit. Unexpected failures were 0% throughout; runner exit 99. The environment used Docker Desktop, 16 visible CPUs, PostgreSQL 15.20 and Django `runserver --insecure` with a Windows bind-mounted checkout. See `../evidence/live-20261128/performance/` for the summary, original raw samples, environment and exit statuses. The older results below remain historical evidence, not this new measurement.
+
+Verified recovery also passed: Redis shutdown was confirmed unreachable before the write; outage returned 500/HTML, restored health succeeded, retry returned 201, repeat returned 400 and the persisted count stayed one. The initial service-wrapper attempt did not stop Redis and is retained as invalid fault injection. See `../evidence/live-20261128/recovery.log` and its JUnit XML.
 ## 1. Operation and limits (fixed BEFORE the runs)
 Operation: `POST /api/dcim/devices/` - the WF2 placement (state-changing, runs the BR-2 occupancy check that loads every device in the rack). Workload per virtual user (VU): place one valid 2U device at U1 in the VU's own rack, then delete it (cleanup request is tagged separately and excluded from the measurement).
 | Workload | p95 limit | Unexpected failures | Why |
@@ -42,6 +46,6 @@ Also observed: while Redis is down every API request (reads too) returns 500, so
 | OBS-1 | Redis outage makes the whole API unavailable (reads and writes) | Informational | R9 | Architectural dependency; document and monitor Redis |
 Recovery verdict: atomic failure, clean recovery, idempotent retry - the property the brief asks to verify holds.
 ## 7. Manual steps
-1. Install k6 (https://k6.io/docs/get-started/installation/) on your own machine; `K6=k6 START_NETBOX=0 perf/run_perf.sh` with NetBox already running (ideally via gunicorn); copy `results/` and add `environment.txt`.
+1. Run `K6=k6 START_NETBOX=1 perf/run_perf.sh` from `tests/team/`. With NetBox already running, omit `START_NETBOX=1` and set `PERF_SERVER_DESCRIPTION` to describe the actual server and services. Keep the fresh directory printed by the runner, including its `environment.txt`.
 2. Compare with the same limits, record the numbers in the report next to the sandbox numbers, and keep both.
 3. Run `python -m pytest recovery -s` (root needed for the default stop command) and screenshot the output.

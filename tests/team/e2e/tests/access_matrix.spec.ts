@@ -29,13 +29,13 @@ test('AM-03 auditor is denied Add Device (denied)', async ({ browser }) => {
   rec({ id: 'AM-03', role: 'auditor', action: 'GET /dcim/devices/add/', expected: '403', observed: String(r.status), evidence: `HTTP ${r.status}`, pass: r.status === 403 }); await r.ctx.close();
 });
 test('AM-04 auditor may view a rack (allowed) but sees no Edit/Delete controls', async ({ browser }) => {
-  const r = await uiStatus(browser, 'auditor', `/dcim/racks/${rack.id}/`); const edit = await r.page.getByRole('link', { name: 'Edit', exact: true }).count();
+  const r = await uiStatus(browser, 'auditor', `/dcim/racks/${rack.id}/`); const edit = await r.page.getByRole('button', { name: 'Edit', exact: true }).count();
   await test.info().attach('AM-04.png', { body: await r.page.screenshot(), contentType: 'image/png' });
-  rec({ id: 'AM-04', role: 'auditor', action: 'GET rack detail; look for Edit link', expected: '200/no-edit', observed: `${r.status}/${edit === 0 ? 'no-edit' : 'edit'}`, evidence: `HTTP ${r.status}, Edit links: ${edit}`, pass: r.status === 200 && edit === 0 }); await r.ctx.close();
+  rec({ id: 'AM-04', role: 'auditor', action: 'GET rack detail; look for Edit button', expected: '200/no-edit', observed: `${r.status}/${edit === 0 ? 'no-edit' : 'edit'}`, evidence: `HTTP ${r.status}, Edit buttons: ${edit}`, pass: r.status === 200 && edit === 0 }); await r.ctx.close();
 });
 test('AM-05 technician sees Edit control on the same rack (allowed)', async ({ browser }) => {
-  const r = await uiStatus(browser, 'technician', `/dcim/racks/${rack.id}/`); const edit = await r.page.getByRole('link', { name: 'Edit', exact: true }).count();
-  rec({ id: 'AM-05', role: 'technician', action: 'GET rack detail; look for Edit link', expected: '200/edit', observed: `${r.status}/${edit > 0 ? 'edit' : 'no-edit'}`, evidence: `HTTP ${r.status}, Edit links: ${edit}`, pass: r.status === 200 && edit > 0 }); await r.ctx.close();
+  const r = await uiStatus(browser, 'technician', `/dcim/racks/${rack.id}/`); const edit = await r.page.getByRole('button', { name: 'Edit', exact: true }).count();
+  rec({ id: 'AM-05', role: 'technician', action: 'GET rack detail; look for Edit button', expected: '200/edit', observed: `${r.status}/${edit > 0 ? 'edit' : 'no-edit'}`, evidence: `HTTP ${r.status}, Edit buttons: ${edit}`, pass: r.status === 200 && edit > 0 }); await r.ctx.close();
 });
 test('AM-06 auditor API create rack is denied (denied)', async () => {
   const au = await api('auditor'); const resp = await au.post('/api/dcim/racks/', { data: { name: uniq('am'), site: I.site, u_height: 12 } });

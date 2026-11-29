@@ -8,6 +8,7 @@ import os, subprocess, time, uuid, pytest, requests, psycopg
 B = os.environ.get('NB_URL', 'http://127.0.0.1:8000')
 STOP = os.environ.get('RECOVERY_STOP_CMD', 'service redis-server stop')
 START = os.environ.get('RECOVERY_START_CMD', 'service redis-server start')
+CHECK = os.environ.get('RECOVERY_CHECK_CMD', 'redis-cli ping')
 H = {'Authorization': 'Token sqe' + 'technician'.ljust(37, 'x')[:37], 'Content-Type': 'application/json', 'Accept': 'application/json'}
 DSN = os.environ.get('NB_DSN', 'host=127.0.0.1 dbname=netbox user=netbox password=netbox_pw')
 
@@ -33,13 +34,17 @@ def test_REC_001_dependency_outage_then_retry_gives_exactly_one_record():
     stopped = False
     try:
         assert cnt() == 0
+        assert sh(CHECK).returncode == 0, 'dependency probe must succeed before fault injection'
         assert sh(STOP).returncode == 0, 'could not stop the dependency (need root, or set RECOVERY_STOP_CMD)'; stopped = True; time.sleep(1)
+        assert sh(CHECK).returncode != 0, 'dependency is still reachable; fault injection did not occur'
+        print('OUTAGE CONFIRMED: Redis is unreachable')
         r = requests.post(B + '/api/dcim/devices/', headers=H, json=body, timeout=60)
         assert r.status_code >= 500, f'write during outage should fail, got {r.status_code}'        # (1) failure
         ctype = r.headers.get('Content-Type', '')                                                     # recorded for the report (DEF-003)
         print(f'OUTAGE RESPONSE: {r.status_code} content-type={ctype}')
         assert cnt() == 0, 'partial record persisted after failed write'                               # (2) atomicity: nothing persisted
         assert sh(START).returncode == 0; stopped = False; assert wait_up(), 'application did not recover after the dependency came back'   # (3) restore
+        print('SERVICE RESTORED: application status is healthy')
         assert cnt() == 0                                                                              # still nothing after restore
         r2 = requests.post(B + '/api/dcim/devices/', headers=H, json=body); assert r2.status_code == 201, r2.text        # (4) retry succeeds
         assert cnt() == 1
@@ -47,6 +52,7 @@ def test_REC_001_dependency_outage_then_retry_gives_exactly_one_record():
         assert d['rack']['id'] == rack and float(d['position']) == 10 and d['face']['value'] == 'front'              # final state correct
         r3 = requests.post(B + '/api/dcim/devices/', headers=H, json=body); assert r3.status_code == 400             # (5) repeat: rejected,
         assert cnt() == 1                                                                              # no duplicate
+        print('RETRY: 201, persisted count=1; REPEAT: 400, persisted count=1 (no duplicate)')
     finally:
         if stopped: sh(START); wait_up()
         for dv in requests.get(B + f'/api/dcim/devices/?rack_id={rack}&limit=100', headers=H).json().get('results', []): requests.delete(B + f"/api/dcim/devices/{dv['id']}/", headers=H)

@@ -1,16 +1,107 @@
 name: SQE team quality gate
 on:
+  workflow_dispatch:
+  push:
+    branches: [sqe-team-baseline]
   pull_request:
     branches: [sqe-team-baseline, main]
 permissions:
   contents: read
+concurrency:
+  group: sqe-team-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 env:
   MIN_MUTATION_SCORE: "95"
   DJANGO_SETTINGS_MODULE: netbox.settings
+  PYTHONPATH: ${{ github.workspace }}/netbox
 jobs:
-  quality-gate:
+  mutation-plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Validate mutation control logic
+        run: |
+          python tests/team/ci/test_mutation_gate.py -v
+          python tests/team/ci/test_mutation_ci.py -v
+      - run: pip install cosmic-ray==8.9.0 -e tests/team/mutation
+      - name: Generate canonical mutation plan
+        id: plan
+        run: python tests/team/ci/mutation_ci.py plan --out "${{ runner.temp }}/mutation-plan"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sqe-mutation-plan
+          path: ${{ runner.temp }}/mutation-plan/
+          if-no-files-found: error
+  mutation:
+    name: Mutation batch (${{ matrix.key }})
+    needs: mutation-plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.mutation-plan.outputs.matrix) }}
+    services:
+      postgres:
+        image: postgres:16
+        env: {POSTGRES_USER: netbox, POSTGRES_PASSWORD: netbox_pw, POSTGRES_DB: netbox}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U netbox" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            base_requirements.txt
+            tests/team/ci/requirements-test.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: sqe-mutation-plan
+          path: ${{ runner.temp }}/mutation-plan
+      - name: Restore checkpoint from previous job attempt if available
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: sqe-shard-${{ matrix.key }}-attempt-*
+          path: ${{ runner.temp }}/resume
+      - name: Install mutation dependencies
+        run: |
+          pip install -r requirements.txt -r tests/team/ci/requirements-test.txt cosmic-ray==8.9.0
+          pip install -e tests/team/mutation
+          bash tests/team/ci/make_config.sh
+      - name: Execute bounded mutation batch
+        env:
+          MUTATION_KEY: ${{ matrix.key }}
+        run: >-
+          python tests/team/ci/mutation_ci.py shard
+          --plan "${{ runner.temp }}/mutation-plan"
+          --key "$MUTATION_KEY"
+          --out "${{ runner.temp }}/batch-results"
+          --resume "${{ runner.temp }}/resume"
+      - name: Save batch checkpoint including incomplete results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqe-shard-${{ matrix.key }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/batch-results/
+          if-no-files-found: warn
+  verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
     services:
       postgres:
         image: postgres:16
@@ -26,6 +117,51 @@ jobs:
         with: {fetch-depth: 0}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - name: Mutation gate regression checks
+        run: |
+          python tests/team/ci/test_mutation_gate.py -v
+          python tests/team/ci/test_mutation_ci.py -v
+      - name: Verify SonarQube connection
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+        run: |
+          python - <<'PY'
+          import http.client
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          host = os.environ.get('SONAR_HOST_URL', '').strip().rstrip('/')
+          token = os.environ.get('SONAR_TOKEN', '').strip()
+          if not host or not token:
+              raise SystemExit('Configure SONAR_HOST_URL and SONAR_TOKEN repository secrets.')
+          parsed = urllib.parse.urlsplit(host)
+          if parsed.scheme not in ('http', 'https') or not parsed.hostname or any(c.isspace() for c in host):
+              raise SystemExit('SONAR_HOST_URL must be a base HTTP(S) URL without spaces.')
+          if '\n' in token or '\r' in token:
+              raise SystemExit('SONAR_TOKEN must be a single-line token.')
+          print('::add-mask::' + host)
+          print('::add-mask::' + token)
+          headers = {'Authorization': 'Bearer ' + token}
+          def get(path):
+              request = urllib.request.Request(host + path, headers=headers)
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as error:
+                  raise SystemExit(f'SonarQube returned HTTP {error.code}; check endpoint and token permissions.') from None
+              except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ValueError):
+                  raise SystemExit('SonarQube is unreachable or did not return JSON. Check the tunnel and secrets.') from None
+          if get('/api/system/status').get('status') != 'UP':
+              raise SystemExit('SonarQube is not ready yet.')
+          if get('/api/authentication/validate').get('valid') is not True:
+              raise SystemExit('SonarQube rejected SONAR_TOKEN. Check the token and its expiry.')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as output:
+              output.write(f'SONAR_HOST_URL={host}\nSONAR_TOKEN={token}\n')
+          print('SonarQube is UP and the analysis token is valid.')
+          PY
       - name: Install
         run: |
           sudo apt-get update && sudo apt-get install -y libpq-dev
@@ -37,6 +173,7 @@ jobs:
         run: |
           python manage.py migrate --no-input
           python manage.py shell -c "exec(open('../tests/team/scripts/seed.py').read(), {})"
+          python manage.py collectstatic --no-input
       - name: Generated test data matches the spec
         run: |
           python tests/team/generator/gen.py --spec tests/team/api/openapi.yaml --out tests/team/generated
@@ -44,47 +181,95 @@ jobs:
       - name: Start NetBox
         working-directory: netbox
         run: |
-          nohup python manage.py runserver 127.0.0.1:8000 --noreload > /tmp/netbox.log 2>&1 &
+          nohup python manage.py runserver 127.0.0.1:8000 --noreload --insecure > /tmp/netbox.log 2>&1 &
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:8000/login/ >/dev/null && exit 0; sleep 2; done
           cat /tmp/netbox.log; exit 1
       - name: API and integration tests
         working-directory: tests/team
-        run: python -m pytest -q
+        run: python -m pytest -q -rXx --junitxml=api-junit.xml
+      - name: Redis outage and recovery
+        working-directory: tests/team
+        env:
+          RECOVERY_STOP_CMD: docker stop ${{ job.services.redis.id }}
+          RECOVERY_START_CMD: docker start ${{ job.services.redis.id }}
+          RECOVERY_CHECK_CMD: docker inspect --format '{{.State.Running}}' ${{ job.services.redis.id }} | grep -q true
+        run: python -m pytest recovery -s --junitxml=recovery-junit.xml
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Browser tests
+        working-directory: tests/team/e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm test
       - name: Whitebox unit tests with coverage
         working-directory: netbox
         run: |
-          coverage run --branch --source=dcim manage.py test ../tests/team/unit --noinput
+          coverage run --branch --source=dcim manage.py test ../tests/team/unit --keepdb --noinput
           coverage xml -o ../coverage.xml
           coverage json -q -o ../coverage.json
       - name: Coverage gate (business-rule module)
         run: python tests/team/ci/check_coverage_gate.py coverage.json
-      - name: Mutation testing
-        run: |
-          export OUT="$(mktemp -d "$PWD/tests/team/mutation/ci-results.XXXXXX")"
-          echo "MUTATION_RESULTS=$OUT" >> "$GITHUB_ENV"
-          bash tests/team/scripts/run_mutation.sh
-          bash tests/team/scripts/run_mutation_round2.sh
-      - name: Mutation gate
-        run: python tests/team/ci/check_mutation_gate.py "$MUTATION_RESULTS"
       - name: SonarQube scan
         uses: SonarSource/sonarqube-scan-action@v5
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
         with:
           args: -Dproject.settings=tests/team/static/sonar-project.properties
       - name: SonarQube quality gate
         uses: SonarSource/sonarqube-quality-gate-action@v1
         timeout-minutes: 5
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: sqe-reports, path: "coverage.xml\n${{ env.MUTATION_RESULTS }}\n"}
+        with:
+          name: sqe-reports
+          path: |
+            coverage.xml
+            coverage.json
+            tests/team/api-junit.xml
+            tests/team/recovery-junit.xml
+            tests/team/e2e/report
+            tests/team/e2e/results
+  quality-gate:
+    needs: [mutation-plan, mutation, verification]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Require all mutation batches and functional and Sonar checks
+        env:
+          PLAN: ${{ needs.mutation-plan.result }}
+          MUTATION: ${{ needs.mutation.result }}
+          VERIFICATION: ${{ needs.verification.result }}
+        run: |
+          test "$PLAN" = success
+          test "$MUTATION" = success
+          test "$VERIFICATION" = success
+      - uses: actions/download-artifact@v4
+        with:
+          name: sqe-mutation-plan
+          path: ${{ runner.temp }}/mutation-plan
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sqe-shard-*
+          path: ${{ runner.temp }}/all-batches
+      - name: Verify provenance and merge disjoint outcomes
+        run: >-
+          python tests/team/ci/mutation_ci.py merge
+          --plan "${{ runner.temp }}/mutation-plan"
+          --shards "${{ runner.temp }}/all-batches"
+          --out tests/team/mutation/ci-results
+      - name: Require all 296 outcomes and unchanged mutation score
+        run: python tests/team/ci/check_mutation_gate.py tests/team/mutation/ci-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sqe-verified-mutation-results
+          path: tests/team/mutation/ci-results/
+          if-no-files-found: warn
   deploy:            # deployment is blocked unless every quality-gate step passed
     needs: quality-gate
-    if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
