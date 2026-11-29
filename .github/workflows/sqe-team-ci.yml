@@ -33,6 +33,8 @@ jobs:
         with: {fetch-depth: 0}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - name: Mutation gate regression checks
+        run: python tests/team/ci/test_mutation_gate.py -v
       - name: Verify SonarQube connection
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

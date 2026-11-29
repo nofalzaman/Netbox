@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Mutation testing of the business-rule module with Cosmic Ray (+ custom operators in tests/team/mutation/cr_netbox_ops).
 # Cosmic Ray edits source files in place, so they are ALWAYS restored from git at exit.
-set -uo pipefail
+set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; cd "$HERE/../../netbox"
 OUT="${OUT:-$HERE/mutation/results}"; mkdir -p "$OUT"
 # Services must be up, otherwise every test run fails on DB connection and EVERY mutant looks "killed".
