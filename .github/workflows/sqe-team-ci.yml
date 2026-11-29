@@ -39,27 +39,39 @@ jobs:
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
         run: |
           python - <<'PY'
+          import http.client
           import json
           import os
           import urllib.error
           import urllib.request
 
-          host = os.environ.get('SONAR_HOST_URL', '').rstrip('/')
-          token = os.environ.get('SONAR_TOKEN', '')
+          host = os.environ.get('SONAR_HOST_URL', '').strip().rstrip('/')
+          token = os.environ.get('SONAR_TOKEN', '').strip()
           if not host or not token:
               raise SystemExit('Configure SONAR_HOST_URL and SONAR_TOKEN repository secrets.')
+          parsed = urllib.parse.urlsplit(host)
+          if parsed.scheme not in ('http', 'https') or not parsed.hostname or any(c.isspace() for c in host):
+              raise SystemExit('SONAR_HOST_URL must be a base HTTP(S) URL without spaces.')
+          if '\n' in token or '\r' in token:
+              raise SystemExit('SONAR_TOKEN must be a single-line token.')
+          print('::add-mask::' + host)
+          print('::add-mask::' + token)
           headers = {'Authorization': 'Bearer ' + token}
           def get(path):
               request = urllib.request.Request(host + path, headers=headers)
               try:
                   with urllib.request.urlopen(request, timeout=30) as response:
                       return json.load(response)
-              except (urllib.error.URLError, ValueError):
+              except urllib.error.HTTPError as error:
+                  raise SystemExit(f'SonarQube returned HTTP {error.code}; check endpoint and token permissions.') from None
+              except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ValueError):
                   raise SystemExit('SonarQube is unreachable or did not return JSON. Check the tunnel and secrets.') from None
           if get('/api/system/status').get('status') != 'UP':
               raise SystemExit('SonarQube is not ready yet.')
           if get('/api/authentication/validate').get('valid') is not True:
               raise SystemExit('SonarQube rejected SONAR_TOKEN. Check the token and its expiry.')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as output:
+              output.write(f'SONAR_HOST_URL={host}\nSONAR_TOKEN={token}\n')
           print('SonarQube is UP and the analysis token is valid.')
           PY
       - name: Install
@@ -120,17 +132,11 @@ jobs:
         run: python tests/team/ci/check_mutation_gate.py "$MUTATION_RESULTS"
       - name: SonarQube scan
         uses: SonarSource/sonarqube-scan-action@v5
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
         with:
           args: -Dproject.settings=tests/team/static/sonar-project.properties
       - name: SonarQube quality gate
         uses: SonarSource/sonarqube-quality-gate-action@v1
         timeout-minutes: 5
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
