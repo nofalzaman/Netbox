@@ -1,5 +1,8 @@
 name: SQE team quality gate
 on:
+  workflow_dispatch:
+  push:
+    branches: [sqe-team-baseline]
   pull_request:
     branches: [sqe-team-baseline, main]
 permissions:
@@ -109,7 +112,6 @@ jobs:
             tests/team/e2e/results
   deploy:            # deployment is blocked unless every quality-gate step passed
     needs: quality-gate
-    if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
