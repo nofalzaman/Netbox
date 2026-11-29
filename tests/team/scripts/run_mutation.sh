@@ -21,6 +21,13 @@ run() { name=$1; shift
   cr-report "$OUT/$name.sqlite" --show-pending > "$OUT/$name.report.txt"
   cr-rate "$OUT/$name.sqlite" | tee "$OUT/$name.rate.txt"
 }
-run racks 427-473 499-505 573-611
-run devices 843-931
+case "${1:-all}" in
+  all)
+    run racks 427-473 499-505 573-611
+    run devices 843-931
+    ;;
+  racks) run racks 427-473 499-505 573-611 ;;
+  devices) run devices 843-931 ;;
+  *) echo "Usage: $0 [racks|devices]" >&2; exit 2 ;;
+esac
 python "$HERE/mutation/summarize.py" "$OUT"

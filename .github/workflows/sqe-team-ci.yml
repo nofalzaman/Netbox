@@ -15,7 +15,53 @@ env:
   DJANGO_SETTINGS_MODULE: netbox.settings
   PYTHONPATH: ${{ github.workspace }}/netbox
 jobs:
+  mutation:
+    name: Mutation testing (${{ matrix.session }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {session: racks, script: run_mutation.sh}
+          - {session: devices, script: run_mutation.sh}
+          - {session: racks2, script: run_mutation_round2.sh}
+          - {session: devices2, script: run_mutation_round2.sh}
+    services:
+      postgres:
+        image: postgres:16
+        env: {POSTGRES_USER: netbox, POSTGRES_PASSWORD: netbox_pw, POSTGRES_DB: netbox}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U netbox" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install mutation dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y libpq-dev postgresql-client
+          pip install -r requirements.txt -r tests/team/ci/requirements-test.txt
+          pip install -e tests/team/mutation
+          bash tests/team/ci/make_config.sh
+      - name: Run mutation session
+        env:
+          OUT: ${{ runner.temp }}/sqe-mutation-results
+          MUTATION_SCRIPT: ${{ matrix.script }}
+          MUTATION_SESSION: ${{ matrix.session }}
+        run: bash "tests/team/scripts/$MUTATION_SCRIPT" "$MUTATION_SESSION"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: sqe-mutation-${{ matrix.session }}
+          path: ${{ runner.temp }}/sqe-mutation-results/
+          if-no-files-found: error
   quality-gate:
+    needs: mutation
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     services:
@@ -124,14 +170,21 @@ jobs:
           coverage json -q -o ../coverage.json
       - name: Coverage gate (business-rule module)
         run: python tests/team/ci/check_coverage_gate.py coverage.json
-      - name: Mutation testing
+      - name: Confirm mutation jobs succeeded
+        env:
+          MUTATION_JOB_RESULT: ${{ needs.mutation.result }}
         run: |
-          export OUT="$(mktemp -d "$PWD/tests/team/mutation/ci-results.XXXXXX")"
-          echo "MUTATION_RESULTS=$OUT" >> "$GITHUB_ENV"
-          bash tests/team/scripts/run_mutation.sh
-          bash tests/team/scripts/run_mutation_round2.sh
+          if [ "$MUTATION_JOB_RESULT" != success ]; then
+            echo "::error::One or more mutation jobs did not succeed. Inspect the four mutation jobs."
+            exit 1
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sqe-mutation-*
+          path: tests/team/mutation/ci-results
+          merge-multiple: true
       - name: Mutation gate
-        run: python tests/team/ci/check_mutation_gate.py "$MUTATION_RESULTS"
+        run: python tests/team/ci/check_mutation_gate.py tests/team/mutation/ci-results
       - name: SonarQube scan
         uses: SonarSource/sonarqube-scan-action@v5
         with:
@@ -148,7 +201,6 @@ jobs:
             coverage.json
             tests/team/api-junit.xml
             tests/team/recovery-junit.xml
-            ${{ env.MUTATION_RESULTS }}
             tests/team/e2e/report
             tests/team/e2e/results
   deploy:            # deployment is blocked unless every quality-gate step passed
