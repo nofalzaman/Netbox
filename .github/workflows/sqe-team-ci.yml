@@ -119,7 +119,7 @@ jobs:
       - name: Whitebox unit tests with coverage
         working-directory: netbox
         run: |
-          coverage run --branch --source=dcim manage.py test ../tests/team/unit --noinput
+          coverage run --branch --source=dcim manage.py test ../tests/team/unit --keepdb --noinput
           coverage xml -o ../coverage.xml
           coverage json -q -o ../coverage.json
       - name: Coverage gate (business-rule module)

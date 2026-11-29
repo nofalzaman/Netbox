@@ -9,6 +9,8 @@ service postgresql start >/dev/null 2>&1 || true; service redis-server start >/d
 for i in $(seq 1 30); do pg_isready -q -h 127.0.0.1 -p 5432 && break; sleep 1; done
 trap 'git checkout -q -- dcim/models/racks.py dcim/models/devices.py' EXIT
 run() { name=$1; shift
+  # Prepare/migrate the test DB outside Cosmic Ray's per-test timeout.
+  python manage.py test ../tests/team/unit --keepdb --noinput --failfast
   # Baseline gate: the unmutated suite must pass, or the mutation score is meaningless.
   cosmic-ray baseline "$HERE/mutation/$name.toml" || { echo "BASELINE FAILED for $name - aborting"; exit 1; }
   rm -f "$OUT/$name.sqlite"

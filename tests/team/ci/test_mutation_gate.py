@@ -129,7 +129,7 @@ class MutationGateTests(unittest.TestCase):
 class MutationRunnerTests(unittest.TestCase):
     def test_both_scripts_stop_on_command_failures_and_restore_models(self):
         for script in ('run_mutation.sh', 'run_mutation_round2.sh'):
-            for failure in ('baseline', 'init', 'prune', 'exec', 'report', 'rate'):
+            for failure in ('prepare', 'baseline', 'init', 'prune', 'exec', 'report', 'rate'):
                 with self.subTest(script=script, failure=failure), tempfile.TemporaryDirectory() as temporary:
                     root = Path(temporary)
                     scripts = root / 'tests/team/scripts'
@@ -144,6 +144,7 @@ class MutationRunnerTests(unittest.TestCase):
 name="${0##*/}"
 printf '%s %s\\n' "$name" "$*" >> "$TRACE"
 if [[ "$name" == cosmic-ray && "$1" == "$FAILURE" ]]; then exit 23; fi
+if [[ "$name" == python && "$1" == manage.py && "$FAILURE" == prepare ]]; then exit 23; fi
 if [[ "$name" == python && "$1" == */prune.py && "$FAILURE" == prune ]]; then exit 23; fi
 if [[ "$name" == cr-report && "$FAILURE" == report ]]; then exit 23; fi
 if [[ "$name" == cr-rate && "$FAILURE" == rate ]]; then exit 23; fi
@@ -163,9 +164,14 @@ exit 0
                     self.assertNotIn('devices.toml', calls)
                     self.assertNotIn('devices2.toml', calls)
                     self.assertNotIn('summarize.py', calls)
-                    if failure in ('baseline', 'init', 'prune'):
+                    self.assertIn('python manage.py test ../tests/team/unit --keepdb --noinput --failfast', calls)
+                    if failure == 'prepare':
+                        self.assertNotIn('cosmic-ray baseline', calls)
+                    else:
+                        self.assertLess(calls.index('python manage.py'), calls.index('cosmic-ray baseline'))
+                    if failure in ('prepare', 'baseline', 'init', 'prune'):
                         self.assertNotIn('cosmic-ray exec', calls)
-                    if failure in ('baseline', 'init', 'prune', 'exec'):
+                    if failure in ('prepare', 'baseline', 'init', 'prune', 'exec'):
                         self.assertNotIn('cr-report ', calls)
 
 
