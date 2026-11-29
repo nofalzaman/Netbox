@@ -35,7 +35,7 @@ def evaluate(directory, minimum=95):
             continue
         try:
             # Read-only: the gate never creates or repairs a missing session.
-            with closing(sqlite3.connect(path.resolve().as_uri() + '?mode=ro')) as connection:
+            with closing(sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)) as connection:
                 if connection.execute('pragma quick_check').fetchall() != [('ok',)]:
                     raise ValueError('SQLite integrity check failed')
                 items = [r[0] for r in connection.execute('select job_id from work_items')]
