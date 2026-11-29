@@ -37,6 +37,7 @@ jobs:
         run: |
           python manage.py migrate --no-input
           python manage.py shell -c "exec(open('../tests/team/scripts/seed.py').read(), {})"
+          python manage.py collectstatic --no-input
       - name: Generated test data matches the spec
         run: |
           python tests/team/generator/gen.py --spec tests/team/api/openapi.yaml --out tests/team/generated
@@ -44,12 +45,27 @@ jobs:
       - name: Start NetBox
         working-directory: netbox
         run: |
-          nohup python manage.py runserver 127.0.0.1:8000 --noreload > /tmp/netbox.log 2>&1 &
+          nohup python manage.py runserver 127.0.0.1:8000 --noreload --insecure > /tmp/netbox.log 2>&1 &
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:8000/login/ >/dev/null && exit 0; sleep 2; done
           cat /tmp/netbox.log; exit 1
       - name: API and integration tests
         working-directory: tests/team
-        run: python -m pytest -q
+        run: python -m pytest -q -rXx --junitxml=api-junit.xml
+      - name: Redis outage and recovery
+        working-directory: tests/team
+        env:
+          RECOVERY_STOP_CMD: docker stop ${{ job.services.redis.id }}
+          RECOVERY_START_CMD: docker start ${{ job.services.redis.id }}
+          RECOVERY_CHECK_CMD: docker inspect --format '{{.State.Running}}' ${{ job.services.redis.id }} | grep -q true
+        run: python -m pytest recovery -s --junitxml=recovery-junit.xml
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Browser tests
+        working-directory: tests/team/e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm test
       - name: Whitebox unit tests with coverage
         working-directory: netbox
         run: |
@@ -81,7 +97,16 @@ jobs:
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: sqe-reports, path: "coverage.xml\n${{ env.MUTATION_RESULTS }}\n"}
+        with:
+          name: sqe-reports
+          path: |
+            coverage.xml
+            coverage.json
+            tests/team/api-junit.xml
+            tests/team/recovery-junit.xml
+            ${{ env.MUTATION_RESULTS }}
+            tests/team/e2e/report
+            tests/team/e2e/results
   deploy:            # deployment is blocked unless every quality-gate step passed
     needs: quality-gate
     if: github.event_name == 'push' || github.event_name == 'pull_request'

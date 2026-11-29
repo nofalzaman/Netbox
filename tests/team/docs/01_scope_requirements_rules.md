@@ -1,6 +1,6 @@
 # 01 - System, Scope, Requirements, Business Rules, Test Basis
 Project: SE3002 Final - NetBox DCIM (rack + device placement). Baseline 7d897955c5a3185bae6e33a8fa47f5fe2e2375fe (4.7.5-50, Apache-2.0).
-Members: Nofal (24I-3117), Aoun (roll no. TBD).
+Members: Nofal (24I-3117), Aoun (24I-3065).
 
 ## 1. Scope
 Module: DCIM (`dcim` app). Surfaces: browser UI (/dcim/racks/, /dcim/devices/) and REST API (/api/dcim/racks/, /api/dcim/devices/). Storage: PostgreSQL.
@@ -73,7 +73,7 @@ Auth decision table (BR-4): permission(T/F) x authenticated(T/F): T,T -> 201; F,
 
 ## 7. State transition model (device placement)
 States: S0 Unracked, S1 Racked-unpositioned, S2 Mounted.
-Allowed: S0->S1 (set rack), S0->S2 (rack+position+face valid), S1->S2, S2->S1 (position=null), S2->S0 (rack=null,position=null,face=null), S2->S2 (move to free position). 
+Allowed: S0->S1 (set rack), S0->S2 (rack+position+face valid), S1->S0 (clear rack), S1->S2, S2->S1 (clear position/face), S2->S0 (rack=null,position=null,face=null), S2->S2 (move to free position).
 Disallowed (each state at least one): S0: position without rack -> 400; S1: position without face -> 400; S2: position to occupied/out-of-range -> 400; S2: rack=null while position kept -> 400.
 
 ## 8. BVA / EP summary (inputs)

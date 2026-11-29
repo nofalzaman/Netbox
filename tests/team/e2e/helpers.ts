@@ -5,7 +5,9 @@ export const token = (u: string) => 'sqe' + u.padEnd(37, 'x').slice(0, 37);
 export const uniq = (p = 'e2e') => `${p}-${Math.random().toString(16).slice(2, 8)}`;
 
 export async function api(user = 'technician'): Promise<APIRequestContext> {
-  return request.newContext({ baseURL: BASE, extraHTTPHeaders: { Authorization: `Token ${token(user)}`, Accept: 'application/json', 'Content-Type': 'application/json' } });
+  // Keep token requests independent of the UI session inherited from test.use().
+  // SessionAuthentication runs before token authentication and otherwise requires CSRF.
+  return request.newContext({ baseURL: BASE, storageState: { cookies: [], origins: [] }, extraHTTPHeaders: { Authorization: `Token ${token(user)}`, Accept: 'application/json', 'Content-Type': 'application/json' } });
 }
 export async function ids(a: APIRequestContext) {
   const one = async (p: string) => (await (await a.get(p)).json()).results[0].id as number;

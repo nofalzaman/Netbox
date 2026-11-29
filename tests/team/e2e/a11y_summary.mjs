@@ -6,7 +6,7 @@ for (const f of fs.readdirSync(dir).filter(f => f.startsWith(`axe_${tag}_`))) {
   const page = f.replace(`axe_${tag}_`, '').replace('.json', ''); const j = JSON.parse(fs.readFileSync(`${dir}/${f}`));
   for (const v of j.violations) for (const n of v.nodes) add(page, v.id, n.target.join(' '), v.impact, v.help, 'axe');
 }
-for (const f of fs.readdirSync(dir).filter(f => f.startsWith(`lh_${tag}_`) && f.endsWith('.json'))) {
+for (const f of fs.readdirSync(dir).filter(f => f.startsWith(`lh_${tag}_`) && f.endsWith('.json') && !f.endsWith('_scores.json'))) {
   const page = f.replace(`lh_${tag}_`, '').replace('.json', ''); const j = JSON.parse(fs.readFileSync(`${dir}/${f}`));
   for (const [id, a] of Object.entries(j.audits)) { if (a.score !== 0 || !a.details?.items) continue;
     for (const it of a.details.items) { const sel = it.node?.selector ?? ''; if (sel) add(page, id, sel, 'lighthouse', a.title, 'lighthouse'); } }

@@ -32,12 +32,12 @@ test.describe('auditor', () => {
   test('UC4-MAIN auditor views the rack read-only (no Edit/Delete) and sees it in the rack list', async ({ page }) => {
     const { rk } = await setup(); await page.goto(`/dcim/racks/${rk.id}/`);
     await expect(page.getByText(rk.name).first()).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Edit', exact: true })).toHaveCount(0);
-    await expect(page.getByRole('link', { name: 'Delete', exact: true })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Edit', exact: true })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Delete', exact: true })).toHaveCount(0);
   });
   test('UC4-ALT1 auditor filters the rack list by site and finds the rack', async ({ page }) => {
     const { rk } = await setup(); await page.goto(`/dcim/racks/?site_id=${I.site}&q=${rk.name}`);
-    await expect(page.getByRole('link', { name: rk.name })).toBeVisible();
+    await expect(page.getByRole('link', { name: rk.name, exact: true })).toBeVisible();
   });
   test('UC4-ALT2 auditor opens the device from the rack data', async ({ page }) => {
     const { d } = await setup(); await page.goto(`/dcim/devices/${d.id}/`); await expect(page.getByText(d.name).first()).toBeVisible();

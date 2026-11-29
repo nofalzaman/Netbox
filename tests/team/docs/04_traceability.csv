@@ -1,15 +1,15 @@
-Requirement,Business rule,Risk,Planned test IDs,Level
-FR-01,BR-4,R7,API-RACK-001;UC1-MAIN,API/E2E
-FR-02,BR-1,R2,UT-BR1-*;API-RACK-BVA-*;UC1-EXC1,Unit/API/E2E
-FR-03,-,R5,API-RACK-EP-REQ-*,API
-FR-04,-,R5,API-RACK-READBACK;UC1-MAIN,API/E2E
-FR-05,BR-1,R2,API-RACK-EP-TYPE-*,API
-FR-06,BR-6,R6,API-RACK-DUP-*,API
-FR-07,BR-2,R1,UT-BR2-*;API-DEV-001;UC2-MAIN,Unit/API/E2E
-FR-08,BR-2,R1;R5,UT-BR2-MCDC-*;API-DEV-OVERLAP-*;UC2-EXC2,Unit/API/E2E
-FR-09,BR-2,R1,API-DEV-BVA-*;UC2-EXC1,API/E2E
-FR-10,BR-2,R1,UT-BR2-FACE-*;UC2-EXC3,Unit/E2E
-FR-11,BR-5,R2,API-DEV-EP-POS-*;UC2-EXC4,API/E2E
-FR-12,BR-3,R3,API-DEV-STATE-*;UC3-*,API/E2E
-FR-13,BR-3,R3,UT-BR3-*;API-RACK-SHRINK-*;UC4-EXC1,Unit/API/E2E
-FR-14,BR-4,R4,API-AUTH-*;SEC-ACCESS-*;UC1-EXC3;UC4-EXC2,API/Sec/E2E
+Requirement,Business rule,Risk,Executable API references,Browser references,Verification
+FR-01,BR-4,R7,createRack-001;API_X_001,UC1-MAIN,Live rerun pending
+FR-02,BR-1,R2,createRack-017 through createRack-022,UC1-EXC1,Live rerun pending
+FR-03,-,R5,createRack-010;createRack-016,,Revised field-specific assertion needs a live rerun
+FR-04,-,R5,API_X_001,UC1-MAIN,Live rerun pending
+FR-05,BR-1,R2,createRack-024;createRack-025,,Live rerun pending
+FR-06,BR-6,R6,API_X_009;API_X_010,,API_X_010 is strict expected failure for the no-location case
+FR-07,BR-2,R1,createDevice-001;API_X_001,UC2-MAIN,Live rerun pending
+FR-08,BR-2,R1;R5,API_X_003;API_X_005;API_X_016,UC2-EXC2,Live rerun pending
+FR-09,BR-2,R1,API_X_002,UC2-EXC1,Live rerun pending
+FR-10,BR-2,R1,createDevice-045;API_X_015,UC2-EXC3,Live rerun pending
+FR-11,BR-5,R2,createDevice-033;createDevice-038,,Live rerun pending
+FR-12,BR-3,R3,API_X_006;API_X_014;API_X_016,UC3 flows,Live rerun pending
+FR-13,BR-3,R3,API_X_011;API_X_012,UC4-EXC1,Live rerun pending
+FR-14,BR-4,R4,API_X_017,Access matrix,Live rerun pending

@@ -33,6 +33,9 @@ def test_create_rack(case, tech, ids, request):
     try:
         want = 201 if case['expect'] == 'accept' else 400
         assert r.status_code == want, f"{case['field']}={case['value']!r} expected {want}: {r.text[:200]}"
+        if case['label'] == 'invalid-missing-required':
+            errors = r.json()
+            assert errors.get(case['field']), errors
         if want == 201:  # read back persisted value
             rid = r.json()['id']; got = tech.get(f'/api/dcim/racks/{rid}/').json()
             if 'u_height' in body: assert got['u_height'] == body['u_height']

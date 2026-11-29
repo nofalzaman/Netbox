@@ -1,7 +1,7 @@
 # 03 - Test plan, estimation, risks, exit criteria
 ## Test plan
 Scope: WF1/WF2 (see 01). Approach by risk: High (score >=15) -> MCC + MC/DC, full EP/3-pt BVA, mutation, security & perf checks; Medium (8-14) -> EP + BVA + decision/state tables; Low (<8) -> smoke and use-case alternatives only.
-Roles: Nofal - static analysis, unit/whitebox, mutation, CI, OpenAPI + generator, test management; Aoun - API test execution, browser use cases, usability/accessibility, security, performance, defect log/RCA, weekly reports.
+Roles: Nofal (24I-3117) - unit/whitebox, mutation, CI, OpenAPI + generator, and shared test management; Aoun (24I-3065) - SonarQube and CFG comparison, API test execution, browser use cases, usability/accessibility, defensive security, performance/recovery, defect log/RCA, and weekly reports. Each student owns two use cases for the viva and commits their own contributions. Confirm the individual use-case assignments before final submission.
 Environment: Ubuntu, Python 3.12, PostgreSQL 16, Redis, NetBox runserver 127.0.0.1:8000, Playwright+Chromium, k6, SonarQube, ZAP. Data: synthetic via scripts/seed.py; reset via scripts/reset_db.sh.
 Entry: baseline runs, seed OK, accounts work. Exit: see below. Suspension: baseline will not start / DB corrupt / >30% tests blocked. Resumption: environment restored and reseeded.
 Schedule: set by Aoun/Nofal against the deadline (to fill with your actual dates).

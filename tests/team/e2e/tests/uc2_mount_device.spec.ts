@@ -54,10 +54,13 @@ test('UC2-EXC2 position taken after the form was opened: rejected, first device 
 });
 
 test('UC2-EXC3 position without a rack face is rejected', async ({ page }) => {
-  // NOTE: needs a first-run check by Aoun - the Position list is loaded for a face; if the dropdown is empty without a face,
-  // select a face, pick the unit, then clear the face with: page.locator('#id_face').evaluate(e => e.tomselect.clear()).
+  // Suppress the face change event to retain an intentionally inconsistent form.
+  // A normal clear asynchronously clears position too, racing submission and
+  // legitimately saving an unpositioned device instead of testing rejection.
   const rk = await freshRack(); await page.goto(formUrl(rk.id, 'front', uniq('uc2f'))); await pickPosition(page, 'U10');
-  await page.locator('#id_face').evaluate((e: any) => e.tomselect && e.tomselect.clear());
+  await page.locator('#id_face').evaluate((e: any) => e.tomselect.clear(true));
+  await expect(page.locator('#id_face')).toHaveValue('');
+  expect(Number(await page.locator('#id_position').inputValue())).toBe(10);
   await createBtn(page).click();
   await expect(page.getByText('Must specify rack face when defining rack position.')).toBeVisible();
   expect((await devicesIn(a, rk.id)).length).toBe(0);
